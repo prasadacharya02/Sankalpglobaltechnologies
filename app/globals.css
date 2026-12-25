@@ -6,21 +6,20 @@
 
 @theme {
   /* Palette — warm cinematic neutrals (bone, sand, umber) with one green signal. */
-  --color-ink: #0a0806;
-  --color-obsidian: #0d0a07;
-  --color-charcoal: #141009;
-  --color-surface: #1a1510;
+  --color-ink: #050604;
+  --color-obsidian: #080a07;
+  --color-charcoal: #0c0f0b;
+  --color-surface: #11150f;
 
-  /* `lime` is the page's warm accent so existing accents read as champagne. */
-  --color-lime: #e2cdab;
-  --color-lime-soft: #f3e7d2;
-  --color-bone: #f4efe6;
-  --color-sand: #d6c4a8;
-  /* Brand green, reserved for tiny signals only. */
+  /* Electric lime is the brand signal. */
+  --color-lime: #c9ff3d;
+  --color-lime-soft: #e6ffa3;
+  --color-bone: #f3f6ee;
+  --color-sand: #b9c4ae;
   --color-flare: #c9ff3d;
   --color-mint: #3ef2a4;
-  --color-fog: #b7ab99;
-  --color-ash: #8d8171;
+  --color-fog: #a8b0a1;
+  --color-ash: #8c948a;
 
   /* Typography */
   --font-display: "Instrument Sans Variable", "Helvetica Neue", ui-sans-serif, system-ui, sans-serif;
@@ -42,8 +41,8 @@
     color-scheme: dark;
     --header-height: 68px;
     --page-x: clamp(1.25rem, 4vw, 4.5rem);
-    --hairline: color-mix(in oklab, #f4efe6 14%, transparent);
-    --hairline-soft: color-mix(in oklab, #f4efe6 8%, transparent);
+    --hairline: color-mix(in oklab, #f3f6ee 14%, transparent);
+    --hairline-soft: color-mix(in oklab, #f3f6ee 8%, transparent);
   }
 
   * {
@@ -158,7 +157,7 @@ html.lenis body {
   background-image: linear-gradient(
     to right,
     transparent,
-    color-mix(in oklab, #f4efe6 16%, transparent),
+    color-mix(in oklab, #f3f6ee 16%, transparent),
     transparent
   );
   height: 1px;
@@ -246,8 +245,8 @@ html.lenis body {
 
 @utility grid-lines {
   background-image:
-    linear-gradient(to right, color-mix(in oklab, #f4efe6 4%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in oklab, #f4efe6 4%, transparent) 1px, transparent 1px);
+    linear-gradient(to right, color-mix(in oklab, #f3f6ee 5%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, #f3f6ee 5%, transparent) 1px, transparent 1px);
   background-size: 96px 96px;
 }
 
@@ -255,7 +254,7 @@ html.lenis body {
 @utility frame {
   position: absolute;
   inset: clamp(0.5rem, 1vw, 0.9rem);
-  border: 1px solid color-mix(in oklab, #f4efe6 16%, transparent);
+  border: 1px solid color-mix(in oklab, #f3f6ee 16%, transparent);
   pointer-events: none;
   z-index: 30;
 }
@@ -374,6 +373,26 @@ html.lenis body {
 }
 .float-slow {
   animation: float-slow 9s ease-in-out infinite;
+}
+
+/* Hero entrance curtain — CSS so it lifts before/without hydration. */
+@keyframes veil-lift {
+  from {
+    transform: scaleY(1);
+  }
+  to {
+    transform: scaleY(0);
+  }
+}
+.hero-veil {
+  transform-origin: top center;
+  animation: veil-lift 1.05s var(--ease-in-out-quint) 0.15s forwards;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-veil {
+    display: none;
+  }
 }
 
 /* Dash offset for process line */

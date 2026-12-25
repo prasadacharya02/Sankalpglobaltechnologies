@@ -84,7 +84,7 @@ export function Services() {
       className="relative overflow-hidden border-y border-bone/10 bg-obsidian py-16 lg:flex lg:h-[100svh] lg:flex-col lg:justify-center lg:py-8"
     >
       <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(80%_60%_at_15%_0%,rgba(226,205,171,0.07),transparent_60%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(80%_60%_at_15%_0%,rgba(201,255,61,0.07),transparent_60%)]"
         aria-hidden="true"
       />
       <span
@@ -109,8 +109,8 @@ export function Services() {
 
           <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
             <p className="max-w-xs text-sm leading-relaxed text-fog">
-              Eight disciplines, one team. Engaged individually or combined into a full product
-              build.
+              Nine disciplines, one team — from a single poster to a full product build. Engaged
+              individually or combined.
             </p>
             <Magnetic>
               <Button
@@ -136,7 +136,7 @@ export function Services() {
                 className="group relative flex h-[26rem] w-[78vw] shrink-0 snap-center flex-col justify-between overflow-hidden border border-bone/12 bg-gradient-to-br from-charcoal via-obsidian to-ink p-6 transition-[border-color,transform] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-bone/35 sm:w-[55vw] md:h-[27rem] md:p-8 lg:h-[clamp(21.5rem,47vh,26rem)] lg:p-6 lg:w-[clamp(19rem,29vw,25rem)]"
               >
                 <div
-                  className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_100%_at_0%_0%,rgba(226,205,171,0.12),transparent_55%)] opacity-0 transition-opacity duration-700 group-hover:opacity-100"
+                  className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_100%_at_0%_0%,rgba(201,255,61,0.12),transparent_55%)] opacity-0 transition-opacity duration-700 group-hover:opacity-100"
                   aria-hidden="true"
                 />
 

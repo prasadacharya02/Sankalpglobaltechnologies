@@ -24,6 +24,8 @@ export const metadata: Metadata = {
   keywords: [
     "Sankalp Global Technologies",
     "digital agency",
+    "poster design",
+    "graphic design studio",
     "web development",
     "UI UX design",
     "branding",
@@ -78,7 +80,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a0806",
+  themeColor: "#050604",
   colorScheme: "dark",
   width: "device-width",
   initialScale: 1,

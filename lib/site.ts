@@ -8,7 +8,7 @@ export const site = {
   shortName: "Sankalp",
   tagline: "From Idea to Impact.",
   description:
-    "Sankalp Global Technologies is a digital technology and creative solutions studio building innovative websites, brands, apps, AI solutions and secure cloud systems that help businesses grow.",
+    "Sankalp Global Technologies is a digital technology and creative solutions studio building innovative websites, brand identities, poster and campaign design, UI/UX, mobile apps, AI solutions and secure cloud systems that help businesses grow.",
   email: "sankalpglobaltechnologies@gmail.com",
   instagramHandle: "@sankalpglobaltechnologies",
   instagramUrl: "https://www.instagram.com/sankalpglobaltechnologies",

@@ -27,7 +27,7 @@ export default async function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#0a0806",
+          backgroundColor: "#050604",
           padding: "64px 72px",
           position: "relative",
           fontFamily: "Instrument Sans",
@@ -42,7 +42,7 @@ export default async function OpengraphImage() {
             width: 720,
             height: 720,
             borderRadius: 720,
-            background: "radial-gradient(circle, rgba(226,205,171,0.26) 0%, rgba(226,205,171,0) 68%)",
+            background: "radial-gradient(circle, rgba(201,255,61,0.26) 0%, rgba(201,255,61,0) 68%)",
             display: "flex",
           }}
         />
@@ -54,7 +54,7 @@ export default async function OpengraphImage() {
             width: 620,
             height: 620,
             borderRadius: 620,
-            background: "radial-gradient(circle, rgba(226,205,171,0.10) 0%, rgba(226,205,171,0) 70%)",
+            background: "radial-gradient(circle, rgba(201,255,61,0.10) 0%, rgba(201,255,61,0) 70%)",
             display: "flex",
           }}
         />
@@ -71,7 +71,7 @@ export default async function OpengraphImage() {
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                color: "#f4efe6",
+                color: "#f3f6ee",
                 fontSize: 26,
                 fontWeight: 700,
                 marginRight: 18,
@@ -80,25 +80,25 @@ export default async function OpengraphImage() {
               S
             </div>
             <div style={{ display: "flex", flexDirection: "column" }}>
-              <span style={{ color: "#f4efe6", fontSize: 22, letterSpacing: 3, fontWeight: 700 }}>
+              <span style={{ color: "#f3f6ee", fontSize: 22, letterSpacing: 3, fontWeight: 700 }}>
                 SANKALP
               </span>
-              <span style={{ color: "#b7ab99", fontSize: 12, letterSpacing: 5, marginTop: 4 }}>
+              <span style={{ color: "#a8b0a1", fontSize: 12, letterSpacing: 5, marginTop: 4 }}>
                 GLOBAL TECHNOLOGIES
               </span>
             </div>
           </div>
-          <span style={{ color: "#e2cdab", fontSize: 14, letterSpacing: 4 }}>
+          <span style={{ color: "#c9ff3d", fontSize: 14, letterSpacing: 4 }}>
             {site.instagramHandle.toUpperCase()}
           </span>
         </div>
 
         {/* Headline */}
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <span style={{ color: "#f4efe6", fontSize: 96, lineHeight: 0.92, letterSpacing: -4, fontWeight: 700 }}>
+          <span style={{ color: "#f3f6ee", fontSize: 96, lineHeight: 0.92, letterSpacing: -4, fontWeight: 700 }}>
             FROM IDEA
           </span>
-          <span style={{ color: "#e2cdab", fontSize: 96, lineHeight: 0.92, letterSpacing: -4, fontWeight: 700 }}>
+          <span style={{ color: "#c9ff3d", fontSize: 96, lineHeight: 0.92, letterSpacing: -4, fontWeight: 700 }}>
             TO IMPACT.
           </span>
         </div>
@@ -113,10 +113,10 @@ export default async function OpengraphImage() {
             paddingTop: 22,
           }}
         >
-          <span style={{ color: "#b7ab99", fontSize: 18, letterSpacing: 1 }}>
+          <span style={{ color: "#a8b0a1", fontSize: 18, letterSpacing: 1 }}>
             Websites · Branding · Product · AI · Cloud
           </span>
-          <span style={{ color: "#f4efe6", fontSize: 18 }}>{site.email}</span>
+          <span style={{ color: "#f3f6ee", fontSize: 18 }}>{site.email}</span>
         </div>
       </div>
     ),

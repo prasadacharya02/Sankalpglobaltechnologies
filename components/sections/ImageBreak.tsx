@@ -11,8 +11,8 @@ export function ImageBreak() {
     <section aria-labelledby="standard-heading" className="relative isolate">
       <div className="relative h-[66vh] min-h-[26rem] w-full overflow-hidden border-y border-bone/10">
         <ParallaxImage
-          src="/images/detail-silk.jpg"
-          alt="Sheer champagne silk caught in still air, lit from behind against a warm dark background"
+          src="/images/texture-flow.jpg"
+          alt="Liquid chrome ribbons lit with electric lime light against a black void"
           className="absolute inset-0 size-full"
           imageClassName="opacity-95"
           sizes="100vw"

@@ -9,14 +9,11 @@ import { CircularBadge } from "@/components/ui/CircularBadge";
 import { Button } from "@/components/ui/Button";
 import { Magnetic } from "@/components/ui/Magnetic";
 import { gsap, registerGsap } from "@/lib/gsap";
+import { useIsomorphicLayoutEffect } from "@/lib/hooks/use-isomorphic-layout-effect";
 import { usePrefersReducedMotion } from "@/lib/hooks/use-prefers-reduced-motion";
 import { useSectionNavigation } from "@/lib/hooks/use-smooth-scroll";
 import { services } from "@/lib/services";
 import { site } from "@/lib/site";
-
-function fadeStyle(delay: number): React.CSSProperties {
-  return { ["--fade-delay" as string]: `${delay}ms` } as React.CSSProperties;
-}
 
 /**
  * Hero — a framed, full-height opening shot.
@@ -92,6 +89,55 @@ export function Hero() {
     };
   }, [reducedMotion]);
 
+  // Entrance choreography: curtain lift, then meta → badge → type → actions.
+  useIsomorphicLayoutEffect(() => {
+    if (reducedMotion) return;
+    const section = sectionRef.current;
+    if (!section) return;
+
+    registerGsap();
+    const context = gsap.context(() => {
+      const timeline = gsap.timeline({ defaults: { ease: "expo.out" } });
+
+      timeline
+        .from(
+          "[data-hero-meta] > *",
+          { y: 14, autoAlpha: 0, duration: 0.9, stagger: 0.1 },
+          0.5,
+        )
+        .from(
+          "[data-hero-badge]",
+          { autoAlpha: 0, scale: 0.86, duration: 1.1 },
+          0.75,
+        )
+        .from(
+          "[data-hero-lower]",
+          { y: 26, autoAlpha: 0, duration: 1.05 },
+          0.95,
+        )
+        .from(
+          "[data-hero-bar] > *",
+          { y: 12, autoAlpha: 0, duration: 0.8, stagger: 0.08 },
+          1.2,
+        );
+
+      // Type drifts up gently as the hero scrolls away.
+      gsap.to("[data-hero-type]", {
+        yPercent: -8,
+        ease: "none",
+        scrollTrigger: {
+          trigger: section,
+          start: "top top",
+          end: "bottom top",
+          scrub: true,
+          invalidateOnRefresh: true,
+        },
+      });
+    }, section);
+
+    return () => context.revert();
+  }, [reducedMotion]);
+
   return (
     <>
       <section
@@ -105,31 +151,40 @@ export function Hero() {
           <div ref={imageWrapRef} className="absolute inset-[-2%]">
             <div ref={plateRef} className="absolute inset-0 will-change-transform">
               <Image
-                src="/images/hero-portal.jpg"
+                src="/images/hero-studio.jpg"
                 alt=""
                 fill
                 priority
                 quality={86}
                 sizes="100vw"
-                className="object-cover object-[68%_46%]"
+                className="object-cover object-[62%_48%]"
               />
             </div>
           </div>
-          <div className="absolute inset-0 bg-ink/30" />
-          <div className="absolute inset-0 bg-[linear-gradient(96deg,rgba(10,8,6,0.9)_0%,rgba(10,8,6,0.66)_38%,rgba(10,8,6,0.16)_70%,rgba(10,8,6,0.06)_100%)]" />
-          <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/10 to-ink/35" />
-          <div className="absolute inset-x-0 bottom-0 h-52 bg-gradient-to-t from-ink to-transparent" />
+          <div className="absolute inset-0 bg-ink/25" />
+          <div className="absolute inset-0 bg-[linear-gradient(96deg,rgba(5,6,4,0.88)_0%,rgba(5,6,4,0.62)_32%,rgba(5,6,4,0.12)_64%,rgba(5,6,4,0)_100%)]" />
+          <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/5 to-ink/30" />
+          <div className="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-ink via-ink/70 to-transparent" />
         </div>
 
-        {/* Signature inset hairline frame */}
+        {/* Signature inset hairline frame with lime corner ticks */}
         <div className="frame" aria-hidden="true" />
+        <div
+          className="pointer-events-none absolute inset-[clamp(0.5rem,1vw,0.9rem)] z-30 hidden sm:block"
+          aria-hidden="true"
+        >
+          <span className="absolute -left-px -top-px size-2.5 border-l border-t border-lime" />
+          <span className="absolute -right-px -top-px size-2.5 border-r border-t border-lime" />
+          <span className="absolute -bottom-px -left-px size-2.5 border-b border-l border-lime" />
+          <span className="absolute -bottom-px -right-px size-2.5 border-b border-r border-lime" />
+        </div>
+
+        {/* Entrance curtain */}
+        <div className="hero-veil pointer-events-none absolute inset-0 z-20 bg-ink" aria-hidden="true" />
 
         <div className="shell relative z-10 flex flex-1 flex-col pb-5 pt-5 md:pt-7">
           {/* ---------- Top meta row ---------- */}
-          <div
-            className="fade-up flex items-start justify-between gap-6"
-            style={fadeStyle(200)}
-          >
+          <div data-hero-meta className="flex items-start justify-between gap-6">
             <p className="meta flex items-center gap-2.5 text-bone/70">
               <span className="status-dot size-1.5 rounded-full bg-flare" aria-hidden="true" />
               Digital technology &amp; creative studio
@@ -166,11 +221,11 @@ export function Hero() {
             <h1 id="hero-heading" className="sr-only">
               We turn ideas into digital experiences.
             </h1>
-            <div aria-hidden="true">
+            <div aria-hidden="true" data-hero-type>
               <RevealText
                 as="p"
                 trigger="load"
-                delay={0.1}
+                delay={0.72}
                 duration={1.1}
                 stagger={0.07}
                 text={"WE TURN\n~IDEAS~"}
@@ -181,7 +236,8 @@ export function Hero() {
 
           {/* Circular wordmark — centred over the portal on wide screens */}
           <div
-            className="pointer-events-none absolute left-1/2 top-[41%] hidden -translate-x-1/2 -translate-y-1/2 xl:block"
+            data-hero-badge
+            className="pointer-events-none absolute left-[21%] top-[46%] hidden -translate-x-1/2 -translate-y-1/2 xl:block"
             aria-hidden="true"
           >
             <CircularBadge
@@ -196,10 +252,7 @@ export function Hero() {
           {/* ---------- Lower composition ---------- */}
           <div className="grid items-end gap-9 pt-10 lg:grid-cols-12 lg:gap-6 lg:pt-16">
             {/* Supporting copy + actions */}
-            <div
-              className="fade-up order-2 flex max-w-[26rem] flex-col gap-6 lg:order-1 lg:col-span-5"
-              style={fadeStyle(760)}
-            >
+            <div className="order-2 flex max-w-[26rem] flex-col gap-6 lg:order-1 lg:col-span-5" data-hero-lower>
               <span className="h-px w-14 bg-bone/30" aria-hidden="true" />
               <p className="text-[0.95rem] leading-[1.65] text-bone/75 md:text-base">
                 We build innovative digital experiences, powerful websites and creative solutions
@@ -251,7 +304,7 @@ export function Hero() {
               <RevealText
                 as="p"
                 trigger="load"
-                delay={0.32}
+                delay={0.9}
                 duration={1.15}
                 stagger={0.075}
                 text={"INTO DIGITAL\nEXPERIENCES."}
@@ -262,8 +315,8 @@ export function Hero() {
 
           {/* ---------- Bottom hairline bar ---------- */}
           <div
-            className="fade-up mt-9 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-bone/15 pt-4 lg:mt-12"
-            style={fadeStyle(1050)}
+            data-hero-bar
+            className="mt-9 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-bone/15 pt-4 lg:mt-12"
           >
             <button
               type="button"

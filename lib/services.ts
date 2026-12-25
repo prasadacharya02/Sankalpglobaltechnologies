@@ -1,6 +1,7 @@
 export type ServiceIconKey =
   | "code"
   | "brand"
+  | "print"
   | "design"
   | "mobile"
   | "ai"
@@ -47,8 +48,19 @@ export const services: Service[] = [
     tags: ["Identity", "Art Direction", "Guidelines"],
   },
   {
-    id: "ui-ux-design",
+    id: "poster-graphic-design",
     index: "03",
+    title: "Poster & Graphic Design",
+    shortTitle: "Graphics",
+    description:
+      "Campaign-grade graphics: posters, launch visuals, decks and social systems that make a brand impossible to scroll past.",
+    bullets: ["Poster & campaign key visuals", "Social and ad creative systems", "Print, packaging & templates"],
+    icon: "print",
+    tags: ["Posters", "Campaigns", "Print", "Art Direction"],
+  },
+  {
+    id: "ui-ux-design",
+    index: "04",
     title: "UI/UX Design",
     shortTitle: "Product Design",
     description:
@@ -59,7 +71,7 @@ export const services: Service[] = [
   },
   {
     id: "mobile-app-development",
-    index: "04",
+    index: "05",
     title: "Mobile App Development",
     shortTitle: "Mobile Apps",
     description:
@@ -70,7 +82,7 @@ export const services: Service[] = [
   },
   {
     id: "ai-solutions",
-    index: "05",
+    index: "06",
     title: "AI Solutions",
     shortTitle: "AI Solutions",
     description:
@@ -81,7 +93,7 @@ export const services: Service[] = [
   },
   {
     id: "cybersecurity",
-    index: "06",
+    index: "07",
     title: "Cybersecurity",
     shortTitle: "Security",
     description:
@@ -92,7 +104,7 @@ export const services: Service[] = [
   },
   {
     id: "cloud-it-solutions",
-    index: "07",
+    index: "08",
     title: "Cloud & IT Solutions",
     shortTitle: "Cloud & IT",
     description:
@@ -103,7 +115,7 @@ export const services: Service[] = [
   },
   {
     id: "digital-marketing",
-    index: "08",
+    index: "09",
     title: "Digital Marketing",
     shortTitle: "Growth",
     description:

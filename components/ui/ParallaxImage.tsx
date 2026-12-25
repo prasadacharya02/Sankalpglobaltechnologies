@@ -16,6 +16,8 @@ type ParallaxImageProps = {
   /** How far the image travels, in percent of its own height. */
   strength?: number;
   quality?: number;
+  /** Wipe the frame open as it enters the viewport. */
+  reveal?: boolean;
 };
 
 /** Scroll-linked vertical parallax around a Next.js Image. */
@@ -28,6 +30,7 @@ export function ParallaxImage({
   priority = false,
   strength = 7,
   quality = 82,
+  reveal = true,
 }: ParallaxImageProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLImageElement>(null);
@@ -56,10 +59,29 @@ export function ParallaxImage({
           },
         },
       );
+
+      // Cinematic clip reveal on first entry. Never leaves a hidden frame
+      // behind: the tween only runs when the image is already in view.
+      if (reveal) {
+        gsap.fromTo(
+          container,
+          { clipPath: "inset(0% 0% 100% 0%)" },
+          {
+            clipPath: "inset(0% 0% 0% 0%)",
+            duration: 1.25,
+            ease: "expo.out",
+            scrollTrigger: {
+              trigger: container,
+              start: "top 92%",
+              once: true,
+            },
+          },
+        );
+      }
     }, container);
 
     return () => context.revert();
-  }, [reducedMotion, strength]);
+  }, [reducedMotion, strength, reveal]);
 
   return (
     <div ref={containerRef} className={cn("relative overflow-hidden", className)}>

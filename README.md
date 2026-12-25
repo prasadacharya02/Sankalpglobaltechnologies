@@ -49,7 +49,7 @@ app/
   globals.css             Design system: tokens, utilities, motion primitives
 
 components/
-  hero/                   Framed cinematic hero: live meta row, mirrored display type
+  hero/                   Framed cinematic hero: curtain lift, live clock, mirrored display type
   sections/               About, Services, ImageBreak, WhyUs, DetailStrip, AccentRibbon,
                           Work, Process, Contact, CtaBand
   work/                   Portfolio grid + project card
@@ -72,16 +72,16 @@ lib/
 
 ## Design language
 
-The page is graded like a film still: warm near-black (`ink`), bone type, champagne accents, and a
-single electric-green signal (`flare`) reserved for live status and focus rings. One neutral
-grotesque — Instrument Sans, variable weight plus true italic — carries everything from 10 px
-micro-caps to 9 rem display lines.
+Dark, high-contrast and editorial. The canvas is near-black (`ink`), type is off-white (`bone`) and
+electric lime (`lime`, `#c9ff3d`) is the one accent — used for signal, focus, progress and the single
+full-bleed ribbon, never as decoration. One neutral grotesque, Instrument Sans (variable + true
+italic), carries everything from 10 px micro-caps to 9 rem display lines.
 
-Layout follows a hairline system rather than boxes: the full-viewport `frame` utility, `meta`
-micro-caps labels, numbered section indices (`01 — About`), spec-style stat rows and sharp,
-unrounded imagery. Sections open with oversized mixed-weight type; body copy stays small and quiet
-so contrast between scale does the work. Every palette token, utility and motion primitive lives in
-`app/globals.css` under `@theme` / `@utility`.
+The layout language is borrowed from high-end editorial sites rather than SaaS templates: a
+full-viewport hairline `frame`, `meta` micro-caps, numbered section indices (`01 — About`), sharp
+unrounded imagery and spec-style stat rows. Sections open with oversized mixed-weight type while
+body copy stays small and quiet, so scale does the talking. Identity, poster/campaign design, web,
+UI/UX and app work are treated as one continuous craft story.
 
 ---
 
@@ -99,8 +99,10 @@ so contrast between scale does the work. Every palette token, utility and motion
   * `AnimatedCounter` — counts up once in view.
 * **Framer Motion** — mobile menu choreography, page transitions, portfolio filter fades,
   form success state.
-* **CSS** — marquees, hover states, hero entrance (`.fade-up`) so the hero is visible before
-  hydration and works without JavaScript.
+* **CSS** — marquees, hover states and the hero curtain (`.hero-veil`) so the opening works before
+  hydration and without JavaScript.
+* **Image reveals** — `ParallaxImage` wipes its frame open (`clip-path`) the first time it enters the
+  viewport, on top of its parallax drift.
 
 ### Reduced motion & accessibility
 

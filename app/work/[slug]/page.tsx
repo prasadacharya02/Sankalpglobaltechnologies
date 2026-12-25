@@ -94,7 +94,7 @@ export default async function ProjectPage({ params }: PageProps) {
       {/* Header */}
       <header className="shell relative pb-12 pt-10 md:pt-16">
         <div
-          className="pointer-events-none absolute inset-x-0 top-0 h-[26rem] bg-[radial-gradient(60%_100%_at_20%_-20%,rgba(226,205,171,0.1),transparent_65%)]"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[26rem] bg-[radial-gradient(60%_100%_at_20%_-20%,rgba(201,255,61,0.1),transparent_65%)]"
           aria-hidden="true"
         />
 

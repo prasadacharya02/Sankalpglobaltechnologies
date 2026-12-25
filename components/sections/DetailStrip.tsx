@@ -19,7 +19,7 @@ export function DetailStrip() {
           <figure className="md:col-span-7">
             <ParallaxImage
               src="/images/detail-machined.jpg"
-              alt="Macro view of a precision-machined bronze surface with fine concentric grooves"
+              alt="Macro view of precision-machined gunmetal with a glowing lime light seam along a chamfer"
               className="aspect-[16/11] w-full bg-charcoal"
               sizes="(max-width: 768px) 100vw, 58vw"
               strength={5}
@@ -33,7 +33,7 @@ export function DetailStrip() {
           <figure className="md:col-span-5 md:mt-12">
             <ParallaxImage
               src="/images/detail-prism.jpg"
-              alt="A glass prism on travertine splitting warm sunlight into soft caustic shapes"
+              alt="A glass prism on black stone refracting a narrow lime-green beam into caustic shapes"
               className="aspect-[4/3] w-full bg-charcoal"
               sizes="(max-width: 768px) 100vw, 40vw"
               strength={7}

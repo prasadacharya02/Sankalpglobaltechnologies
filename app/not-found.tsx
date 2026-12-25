@@ -5,7 +5,7 @@ export default function NotFound() {
   return (
     <div className="relative flex min-h-[100svh] items-center overflow-hidden pt-[var(--header-height)]">
       <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_80%_at_50%_0%,rgba(226,205,171,0.12),transparent_60%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_80%_at_50%_0%,rgba(201,255,61,0.12),transparent_60%)]"
         aria-hidden="true"
       />
       <div className="frame" aria-hidden="true" />

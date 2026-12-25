@@ -8,7 +8,7 @@ import { coreValues } from "@/lib/content";
 import { site } from "@/lib/site";
 
 const stats = [
-  { value: 8, suffix: "", label: "Core disciplines" },
+  { value: 9, suffix: "", label: "Core disciplines" },
   { value: 6, suffix: "", label: "Process phases" },
   { value: 1, suffix: "", label: "Dedicated team" },
 ];
@@ -51,8 +51,8 @@ export function About() {
             <div className="relative">
               <div className="pointer-events-none absolute -inset-2 border border-bone/10" aria-hidden="true" />
               <ParallaxImage
-                src="/images/about-studio.jpg"
-                alt="A quiet travertine studio interior with a blade of afternoon sunlight across the floor"
+                src="/images/studio.jpg"
+                alt="A dark monolith sculpture with a glowing lime seam, standing in a concrete hall"
                 className="aspect-[4/5] w-full rounded-[3px] bg-charcoal"
                 sizes="(max-width: 1024px) 100vw, 42vw"
                 strength={6}
@@ -94,8 +94,9 @@ export function About() {
           <div className="flex flex-col gap-12 lg:col-span-6 lg:col-start-7">
             <LineReveal className="max-w-2xl text-[1.05rem] leading-relaxed text-bone/85 md:text-lg">
               Sankalp Global Technologies is a digital technology and creative solutions company.
-              We work where engineering meets design — building websites, brands, mobile apps and
-              AI-powered systems that help ambitious businesses grow.
+              We work where engineering meets design — building websites, brand identities,
+              poster and campaign systems, mobile apps and AI-powered products that help ambitious
+              businesses grow.
             </LineReveal>
 
             <div className="grid gap-8 sm:grid-cols-2">

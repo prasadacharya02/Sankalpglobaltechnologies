@@ -25,7 +25,7 @@ export default function WorkPage() {
     <div className="pt-[var(--header-height)]">
       <section className="relative overflow-hidden py-16 md:py-24">
         <div
-          className="pointer-events-none absolute inset-x-0 top-0 h-[30rem] bg-[radial-gradient(70%_100%_at_50%_-20%,rgba(226,205,171,0.12),transparent_65%)]"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[30rem] bg-[radial-gradient(70%_100%_at_50%_-20%,rgba(201,255,61,0.12),transparent_65%)]"
           aria-hidden="true"
         />
         <div className="shell relative">

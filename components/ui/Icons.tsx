@@ -8,6 +8,7 @@ import {
   Layers,
   Megaphone,
   PenTool,
+  Frame,
   ShieldCheck,
   Smartphone,
   Sparkles,
@@ -21,6 +22,7 @@ import type { Differentiator } from "@/lib/content";
 const serviceIcons: Record<ServiceIconKey, LucideIcon> = {
   code: Code2,
   brand: PenTool,
+  print: Frame,
   design: LayoutTemplate,
   mobile: Smartphone,
   ai: BrainCircuit,

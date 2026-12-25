@@ -34,7 +34,7 @@ export function Contact() {
   return (
     <section id="contact" className="grain relative overflow-hidden border-t border-bone/10 py-20 md:py-28 lg:py-36">
       <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
-        <div className="absolute inset-x-0 bottom-0 h-[36rem] bg-[radial-gradient(70%_100%_at_50%_120%,rgba(226,205,171,0.1),transparent_68%)]" />
+        <div className="absolute inset-x-0 bottom-0 h-[36rem] bg-[radial-gradient(70%_100%_at_50%_120%,rgba(201,255,61,0.1),transparent_68%)]" />
         <div className="grid-lines absolute inset-0 opacity-40 [mask-image:linear-gradient(to_top,black,transparent_75%)]" />
       </div>
 

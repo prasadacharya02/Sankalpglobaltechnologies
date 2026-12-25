@@ -26,12 +26,15 @@ Copy `.env.example` to `.env.local`:
 | Variable | Required | Purpose |
 | --- | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | recommended | Canonical URL used by metadata, sitemap and robots. |
-| `RESEND_API_KEY` | optional | Enables email delivery for the contact form via [Resend](https://resend.com). |
+| `GOOGLE_SHEET_WEBHOOK_URL` | recommended | Google Apps Script web app that appends each enquiry to a sheet. Free — see [`docs/google-sheets.md`](docs/google-sheets.md). |
+| `GOOGLE_SHEET_WEBHOOK_SECRET` | recommended | Shared secret the Apps Script checks, so the public URL cannot be spammed. |
+| `RESEND_API_KEY` | optional | Email delivery for the contact form via [Resend](https://resend.com); used if the sheet is unreachable. |
 | `CONTACT_TO_EMAIL` | optional | Inbox that receives enquiries (defaults to the brand email). |
 | `CONTACT_FROM_EMAIL` | optional | Verified sender for outgoing mail. |
 
-Without a Resend key the `/api/contact` route still validates the submission and writes it to
-`.data/contact-submissions.jsonl` (git-ignored), so nothing is lost locally.
+Delivery is tried in order: **Google Sheet → Resend email → local file**. The local fallback writes
+`.data/contact-submissions.jsonl` (git-ignored) and is only durable on a host with a persistent disk
+— set the sheet variables for serverless hosting.
 
 ---
 
@@ -43,7 +46,7 @@ app/
   page.tsx                Home — composes all sections (server component)
   work/page.tsx           All projects + category filters
   work/[slug]/page.tsx    Case study pages (statically generated per project)
-  api/contact/route.ts    Contact endpoint: validation, rate limit, email/persistence
+  api/contact/route.ts    Contact endpoint: validation, rate limit, sheet/email/file delivery
   opengraph-image.tsx     Generated 1200×630 OG image
   sitemap.ts, robots.ts   SEO routes
   globals.css             Design system: tokens, utilities, motion primitives
@@ -66,6 +69,9 @@ lib/
   contact-schema.ts       Zod schema shared by client + server
   hooks/                  Lenis provider, reduced motion, media queries
   gsap.ts                 Single GSAP plugin registration point
+
+docs/
+  google-sheets.md        Free contact-form → Google Sheet setup (Apps Script webhook)
 ```
 
 ---
@@ -135,10 +141,16 @@ detail pages automatically.
 1. Client validates with the shared Zod schema and focuses the first invalid field.
 2. `POST /api/contact` re-validates server-side, applies an in-memory rate limit (5 requests /
    10 minutes / IP) and silently accepts honeypot hits.
-3. With `RESEND_API_KEY` set, the enquiry is emailed (reply-to set to the sender). Otherwise it
-   is appended to `.data/contact-submissions.jsonl`.
+3. The enquiry is delivered to the first available channel: the **Google Sheet** webhook
+   (`GOOGLE_SHEET_WEBHOOK_URL`, free Apps Script — see `docs/google-sheets.md`), then Resend email
+   (reply-to set to the sender), then `.data/contact-submissions.jsonl` as a last resort. The
+   route logs which channel handled it.
 4. The UI shows a reference code and a success state; failures surface an actionable message
    with the direct email fallback.
+
+> There is no SQL database in this project. Leads live in the Google Sheet (or your inbox), which
+> is deliberate for a studio site — see the setup guide before deploying to serverless hosting,
+> where the file fallback cannot persist.
 
 ---
 

@@ -55,6 +55,36 @@ function escapeHtml(value: string): string {
 }
 
 /**
+ * Appends the enquiry to a Google Sheet through a Google Apps Script web app.
+ * Free, no OAuth and no Cloud project — see docs/google-sheets.md.
+ *
+ * `redirect: "manual"` matters: Apps Script answers the POST itself and then
+ * 302s to its output URL, so a 2xx *or* 3xx means the row was appended.
+ */
+async function sendToSheet(submission: Submission): Promise<boolean> {
+  const url = process.env.GOOGLE_SHEET_WEBHOOK_URL;
+  if (!url) return false;
+
+  const response = await fetch(url, {
+    method: "POST",
+    redirect: "manual",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      secret: process.env.GOOGLE_SHEET_WEBHOOK_SECRET ?? "",
+      source: site.url,
+      ...submission,
+    }),
+    signal: AbortSignal.timeout(10_000),
+  });
+
+  if (response.status >= 200 && response.status < 400) return true;
+
+  const detail = await response.text().catch(() => "");
+  console.error("[contact] Google Sheet webhook failed", response.status, detail.slice(0, 300));
+  return false;
+}
+
+/**
  * Sends the enquiry by email when RESEND_API_KEY is configured.
  * Returns false when no transport is configured so the caller can fall back.
  */
@@ -200,15 +230,31 @@ export async function POST(request: Request): Promise<NextResponse<ContactApiRes
   };
 
   let delivered = false;
+  let channel: "google-sheet" | "email" | "file" = "file";
 
   try {
-    delivered = await sendByEmail(submission);
+    if (await sendToSheet(submission)) {
+      delivered = true;
+      channel = "google-sheet";
+    }
   } catch (error) {
-    console.error("[contact] Email transport error", error);
+    console.error("[contact] Google Sheet transport error", error);
+  }
+
+  if (!delivered) {
+    try {
+      if (await sendByEmail(submission)) {
+        delivered = true;
+        channel = "email";
+      }
+    } catch (error) {
+      console.error("[contact] Email transport error", error);
+    }
   }
 
   if (!delivered) {
     delivered = await persistLocally(submission);
+    channel = "file";
   }
 
   if (!delivered) {
@@ -224,6 +270,7 @@ export async function POST(request: Request): Promise<NextResponse<ContactApiRes
   console.info("[contact] New enquiry", {
     reference: submission.reference,
     service: submission.service,
+    channel,
     receivedAt: submission.receivedAt,
   });
 

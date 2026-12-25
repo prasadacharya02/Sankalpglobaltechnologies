@@ -1,0 +1,461 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   SANKALP GLOBAL TECHNOLOGIES — DESIGN SYSTEM
+   ========================================================================== */
+
+@theme {
+  /* Palette — warm cinematic neutrals (bone, sand, umber) with one green signal. */
+  --color-ink: #050604;
+  --color-obsidian: #080a07;
+  --color-charcoal: #0c0f0b;
+  --color-surface: #11150f;
+
+  /* Electric lime is the brand signal. */
+  --color-lime: #c9ff3d;
+  --color-lime-soft: #e6ffa3;
+  --color-bone: #f3f6ee;
+  --color-sand: #b9c4ae;
+  --color-flare: #c9ff3d;
+  --color-mint: #3ef2a4;
+  --color-fog: #a8b0a1;
+  --color-ash: #8c948a;
+
+  /* Typography */
+  --font-display: "Instrument Sans Variable", "Helvetica Neue", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Instrument Sans Variable", "Helvetica Neue", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quint: cubic-bezier(0.83, 0, 0.17, 1);
+
+  /* Fluid display scale */
+  --text-display-sm: clamp(1.75rem, 3.6vw, 3rem);
+  --text-display: clamp(2.15rem, 4.4vw, 5rem);
+  --text-display-lg: clamp(2.6rem, 6.4vw, 6.4rem);
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --header-height: 68px;
+    --page-x: clamp(1.25rem, 4vw, 4.5rem);
+    --hairline: color-mix(in oklab, #f3f6ee 14%, transparent);
+    --hairline-soft: color-mix(in oklab, #f3f6ee 8%, transparent);
+  }
+
+  * {
+    border-color: var(--hairline-soft);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: calc(var(--header-height) + 2rem);
+  }
+
+  body {
+    background-color: var(--color-ink);
+    color: var(--color-bone);
+    font-family: var(--font-sans);
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.038em;
+    line-height: 0.94;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-flare);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-flare);
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+
+  /* Scrollbar */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklab, var(--color-sand) 40%, transparent) transparent;
+  }
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-ink);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: color-mix(in oklab, var(--color-sand) 32%, #241c13);
+    border-radius: 999px;
+  }
+}
+
+/* ---------- Lenis ---------- */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* ---------- Layout utilities ---------- */
+@utility shell {
+  width: 100%;
+  margin-inline: auto;
+  max-width: 1720px;
+  padding-inline: var(--page-x);
+}
+
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  color: var(--color-ash);
+}
+
+/* Micro-caps meta label — the site's connective tissue. */
+@utility meta {
+  font-family: var(--font-sans);
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  color: var(--color-ash);
+}
+
+@utility hairline {
+  background-image: linear-gradient(
+    to right,
+    transparent,
+    color-mix(in oklab, #f3f6ee 16%, transparent),
+    transparent
+  );
+  height: 1px;
+  width: 100%;
+}
+
+/* ---------- Typography helpers ---------- */
+@utility display-hero {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 8.1vw, 9rem);
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+@utility display-hero-sm {
+  font-family: var(--font-display);
+  font-size: clamp(2.05rem, 6vw, 8.5rem);
+  line-height: 0.86;
+  letter-spacing: -0.05em;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+@utility display-xl {
+  font-family: var(--font-display);
+  font-size: var(--text-display-lg);
+  line-height: 0.88;
+  letter-spacing: -0.048em;
+  font-weight: 500;
+}
+
+@utility display-lg {
+  font-family: var(--font-display);
+  font-size: var(--text-display);
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+  font-weight: 500;
+}
+
+@utility display-sm {
+  font-family: var(--font-display);
+  font-size: var(--text-display-sm);
+  line-height: 0.96;
+  letter-spacing: -0.04em;
+  font-weight: 500;
+}
+
+@utility accent-serif {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+@utility text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in oklab, var(--color-bone) 58%, transparent);
+}
+
+/* ---------- Surfaces & effects ---------- */
+@utility glass {
+  background-color: color-mix(in oklab, var(--color-surface) 55%, transparent);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid color-mix(in oklab, white 9%, transparent);
+}
+
+@utility grain {
+  position: relative;
+  isolation: isolate;
+}
+
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.9'/%3E%3C/svg%3E");
+}
+
+@utility grid-lines {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, #f3f6ee 5%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, #f3f6ee 5%, transparent) 1px, transparent 1px);
+  background-size: 96px 96px;
+}
+
+/* Inset hairline frame — the Jesko signature. */
+@utility frame {
+  position: absolute;
+  inset: clamp(0.5rem, 1vw, 0.9rem);
+  border: 1px solid color-mix(in oklab, #f3f6ee 16%, transparent);
+  pointer-events: none;
+  z-index: 30;
+}
+
+/* Animated link underline */
+.link-line {
+  position: relative;
+  display: inline-block;
+}
+.link-line::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  height: 1px;
+  width: 100%;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.5s var(--ease-out-expo);
+}
+.link-line:hover::after,
+.link-line:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Reveal primitives — words are visible by default (no-JS safe) */
+.reveal-line {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  /* Extra room inside the mask for italic + descenders, without layout shift */
+  padding-top: 0.05em;
+  padding-bottom: 0.12em;
+  margin-top: -0.05em;
+  margin-bottom: -0.12em;
+}
+.reveal-word {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* Infinite marquee */
+@keyframes marquee-x {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-x var(--marquee-duration, 38s) linear infinite;
+}
+.marquee-track[data-direction="reverse"] {
+  animation-direction: reverse;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-lime) 55%, transparent);
+  }
+  50% {
+    opacity: 0.65;
+    box-shadow: 0 0 0 6px color-mix(in oklab, var(--color-lime) 0%, transparent);
+  }
+}
+.status-dot {
+  animation: pulse-dot 2.8s var(--ease-in-out-quint) infinite;
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+.spin-slow {
+  animation: spin-slow 90s linear infinite;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.fade-up {
+  opacity: 0;
+  animation: fade-up 0.95s var(--ease-out-expo) forwards;
+  animation-delay: var(--fade-delay, 0ms);
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0);
+  }
+}
+.float-slow {
+  animation: float-slow 9s ease-in-out infinite;
+}
+
+/* Hero entrance curtain — CSS so it lifts before/without hydration. */
+@keyframes veil-lift {
+  from {
+    transform: scaleY(1);
+  }
+  to {
+    transform: scaleY(0);
+  }
+}
+.hero-veil {
+  transform-origin: top center;
+  animation: veil-lift 1.05s var(--ease-in-out-quint) 0.15s forwards;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-veil {
+    display: none;
+  }
+}
+
+/* Dash offset for process line */
+.draw-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+/* Hide native cursor only where the custom cursor is active */
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html.has-custom-cursor,
+  html.has-custom-cursor * {
+    cursor: none !important;
+  }
+  html.has-custom-cursor input,
+  html.has-custom-cursor textarea,
+  html.has-custom-cursor select {
+    cursor: auto !important;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .marquee-track {
+    animation: none !important;
+  }
+  .fade-up {
+    opacity: 1;
+    animation: none !important;
+  }
+}
+
+/* Skip link */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 120;
+  transform: translateY(-200%);
+  background: var(--color-lime);
+  color: var(--color-ink);
+  padding: 0.75rem 1.25rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition: transform 0.3s var(--ease-out-expo);
+}
+.skip-link:focus-visible {
+  transform: translateY(0);
+  outline-offset: 3px;
+}
+
+/* SplitText line masks */
+.split-line {
+  will-change: transform;
+}

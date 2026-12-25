@@ -14,9 +14,9 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative overflow-hidden border-t border-white/8 bg-obsidian">
+    <footer className="relative overflow-hidden border-t border-bone/10 bg-obsidian">
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-        <div className="absolute -bottom-40 left-1/2 size-[46rem] -translate-x-1/2 rounded-full bg-lime/[0.07] blur-[150px]" />
+        <div className="absolute -bottom-40 left-1/2 size-[46rem] -translate-x-1/2 rounded-full bg-lime/[0.06] blur-[160px]" />
         <div className="grid-lines absolute inset-0 opacity-30 [mask-image:radial-gradient(70%_70%_at_50%_100%,black,transparent)]" />
       </div>
 
@@ -25,14 +25,14 @@ export function Footer() {
           {/* CTA */}
           <div className="lg:col-span-7">
             <div className="flex items-center gap-3">
-              <LogoMark className="size-8 text-white/70" />
-              <p className="eyebrow text-[0.6rem] text-lime">Next step</p>
+              <LogoMark className="size-7 text-bone/60" />
+              <p className="meta text-bone/70">Next step</p>
             </div>
 
             <RevealText
               as="h2"
               text={"LET'S BUILD\nSOMETHING *WORTH REMEMBERING*."}
-              className="mt-6 font-display text-[clamp(2rem,4.6vw,3.6rem)] font-medium uppercase leading-[0.95] tracking-[-0.04em] text-white"
+              className="mt-7 font-display text-[clamp(2rem,4.4vw,3.5rem)] font-normal uppercase leading-[0.94] tracking-[-0.045em] text-bone"
               stagger={0.05}
             />
 
@@ -44,7 +44,7 @@ export function Footer() {
               </Magnetic>
               <a
                 href={`mailto:${site.email}`}
-                className="link-line inline-flex items-center gap-2 text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-white/70 transition-colors hover:text-lime"
+                className="link-line inline-flex items-center gap-2 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-bone/60 transition-colors hover:text-bone"
               >
                 {site.email}
                 <ArrowUpRight className="size-3.5" aria-hidden="true" />
@@ -55,7 +55,7 @@ export function Footer() {
           {/* Link columns */}
           <div className="grid gap-10 sm:grid-cols-3 lg:col-span-5">
             <nav aria-label="Footer navigation">
-              <h3 className="text-[0.55rem] font-semibold uppercase tracking-[0.22em] text-ash">
+              <h3 className="text-[0.55rem] font-medium uppercase tracking-[0.22em] text-ash">
                 Navigate
               </h3>
               <ul className="mt-5 space-y-3">
@@ -63,7 +63,7 @@ export function Footer() {
                   <li key={item.href}>
                     <Link
                       href={item.href}
-                      className="link-line text-[0.82rem] text-white/70 transition-colors hover:text-lime"
+                      className="link-line text-[0.82rem] text-bone/65 transition-colors hover:text-bone"
                     >
                       {item.label}
                     </Link>
@@ -73,7 +73,7 @@ export function Footer() {
             </nav>
 
             <div>
-              <h3 className="text-[0.55rem] font-semibold uppercase tracking-[0.22em] text-ash">
+              <h3 className="text-[0.55rem] font-medium uppercase tracking-[0.22em] text-ash">
                 Services
               </h3>
               <ul className="mt-5 space-y-3">
@@ -81,7 +81,7 @@ export function Footer() {
                   <li key={service.id}>
                     <Link
                       href="/#services"
-                      className="link-line text-[0.82rem] text-white/70 transition-colors hover:text-lime"
+                      className="link-line text-[0.82rem] text-bone/65 transition-colors hover:text-bone"
                     >
                       {service.shortTitle}
                     </Link>
@@ -90,7 +90,7 @@ export function Footer() {
                 <li>
                   <Link
                     href="/#services"
-                    className="inline-flex items-center gap-1 text-[0.82rem] text-lime/90 transition-colors hover:text-lime"
+                    className="inline-flex items-center gap-1 text-[0.82rem] text-bone/85 transition-colors hover:text-bone"
                   >
                     All services
                     <ArrowUpRight className="size-3" aria-hidden="true" />
@@ -100,7 +100,7 @@ export function Footer() {
             </div>
 
             <div>
-              <h3 className="text-[0.55rem] font-semibold uppercase tracking-[0.22em] text-ash">
+              <h3 className="text-[0.55rem] font-medium uppercase tracking-[0.22em] text-ash">
                 Connect
               </h3>
               <ul className="mt-5 space-y-3">
@@ -109,7 +109,7 @@ export function Footer() {
                     href={site.instagramUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group inline-flex items-center gap-2 text-[0.82rem] text-white/70 transition-colors hover:text-lime"
+                    className="group inline-flex items-center gap-2 text-[0.82rem] text-bone/65 transition-colors hover:text-bone"
                   >
                     <InstagramIcon className="size-4" />
                     Instagram
@@ -118,7 +118,7 @@ export function Footer() {
                 <li>
                   <a
                     href={`mailto:${site.email}`}
-                    className="link-line text-[0.82rem] break-all text-white/70 transition-colors hover:text-lime"
+                    className="link-line text-[0.82rem] break-all text-bone/65 transition-colors hover:text-bone"
                   >
                     Email us
                   </a>
@@ -127,7 +127,7 @@ export function Footer() {
               </ul>
 
               <div className="mt-6 flex items-center gap-2">
-                <span className="status-dot size-1.5 rounded-full bg-lime" aria-hidden="true" />
+                <span className="status-dot size-1.5 rounded-full bg-flare" aria-hidden="true" />
                 <span className="text-[0.58rem] uppercase tracking-[0.16em] text-ash">
                   {site.availability}
                 </span>
@@ -138,8 +138,8 @@ export function Footer() {
 
         {/* Oversized wordmark */}
         <div className="mt-16 select-none md:mt-24" aria-hidden="true">
-          <div className="group flex items-end justify-between gap-4 border-t border-white/8 pt-6">
-            <p className="flex font-display text-[clamp(3.6rem,17.4vw,17rem)] font-medium uppercase leading-[0.78] tracking-[-0.05em] text-white/90">
+          <div className="group flex items-end justify-between gap-4 border-t border-bone/10 pt-6">
+            <p className="flex font-display text-[clamp(3.4rem,16.6vw,16rem)] font-normal uppercase leading-[0.8] tracking-[-0.055em] text-bone/90">
               {wordmark.split("").map((letter, index) => (
                 <span
                   key={`${letter}-${index}`}
@@ -151,7 +151,7 @@ export function Footer() {
               ))}
               <span className="text-lime">.</span>
             </p>
-            <span className="mb-3 hidden shrink-0 text-right text-[0.55rem] font-semibold uppercase leading-relaxed tracking-[0.2em] text-ash md:block">
+            <span className="mb-3 hidden shrink-0 text-right text-[0.55rem] font-medium uppercase leading-relaxed tracking-[0.2em] text-ash md:block">
               Est. {site.founded}
               <br />
               India — Worldwide
@@ -160,13 +160,13 @@ export function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-10 flex flex-col-reverse items-start justify-between gap-6 border-t border-white/8 py-8 md:flex-row md:items-center">
+        <div className="mt-10 flex flex-col-reverse items-start justify-between gap-6 border-t border-bone/10 py-8 md:flex-row md:items-center">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[0.62rem] uppercase tracking-[0.16em] text-ash">
             <span>
               © {year} {site.name}
             </span>
             <span className="hidden sm:inline">All rights reserved</span>
-            <span className="text-white/60">{site.tagline}</span>
+            <span className="text-bone/60">{site.tagline}</span>
           </div>
 
           <div className="flex items-center gap-5">
@@ -175,7 +175,7 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Instagram ${site.instagramHandle}`}
-              className="flex size-10 items-center justify-center rounded-full border border-white/12 text-white/60 transition-colors hover:border-lime/60 hover:text-lime"
+              className="flex size-10 items-center justify-center rounded-full border border-bone/15 text-bone/55 transition-colors hover:border-bone/40 hover:text-bone"
             >
               <InstagramIcon className="size-4" />
             </a>

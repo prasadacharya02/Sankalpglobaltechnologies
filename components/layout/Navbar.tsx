@@ -84,29 +84,29 @@ export function Navbar() {
         className={cn(
           "fixed inset-x-0 top-0 z-[60] transition-[background-color,backdrop-filter,border-color,height] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",
           scrolled
-            ? "border-b border-white/8 bg-ink/70 backdrop-blur-xl supports-[backdrop-filter]:bg-ink/55"
+            ? "border-b border-bone/10 bg-ink/80 backdrop-blur-xl supports-[backdrop-filter]:bg-ink/60"
             : "border-b border-transparent bg-transparent",
         )}
       >
-        <div className="shell flex h-[76px] items-center justify-between gap-6">
+        <div className="shell flex h-[var(--header-height)] items-center justify-between gap-6">
           <Link
             href="/"
             onClick={(event) => navigate(event, "/#top")}
-            className="group flex items-center gap-3"
+            className="group flex items-center gap-2.5"
             aria-label={`${site.name} — home`}
           >
-            <LogoMark className="size-9 text-white transition-transform duration-500 group-hover:rotate-[8deg]" />
+            <LogoMark className="size-7 text-bone transition-opacity duration-500 group-hover:opacity-70" />
             <span className="flex flex-col leading-none">
-              <span className="font-display text-[0.95rem] font-medium uppercase tracking-[0.2em] text-white">
+              <span className="font-display text-[0.82rem] font-medium uppercase tracking-[0.3em] text-bone">
                 Sankalp
               </span>
-              <span className="mt-1 text-[0.5rem] font-semibold uppercase tracking-[0.32em] text-fog">
+              <span className="mt-1.5 text-[0.44rem] font-medium uppercase tracking-[0.34em] text-bone/55">
                 Global Technologies
               </span>
             </span>
           </Link>
 
-          <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
+          <nav aria-label="Primary" className="hidden items-center gap-2 lg:flex xl:gap-4">
             {navItems.map((item) => (
               <Link
                 key={item.href}
@@ -117,13 +117,13 @@ export function Navbar() {
                 aria-current={isActive(item.sectionId) ? "page" : undefined}
                 data-cursor="hover"
                 className={cn(
-                  "group relative flex items-center gap-2 px-3.5 py-2 text-[0.7rem] font-semibold uppercase tracking-[0.16em] transition-colors",
-                  isActive(item.sectionId) ? "text-lime" : "text-white/65 hover:text-white",
+                  "group relative flex items-center gap-2 py-2 text-[0.6rem] font-medium uppercase tracking-[0.2em] transition-colors",
+                  isActive(item.sectionId) ? "text-bone" : "text-bone/60 hover:text-bone",
                 )}
               >
                 <span
                   className={cn(
-                    "size-1 rounded-full bg-lime transition-all duration-300",
+                    "size-1 rounded-full bg-flare transition-all duration-300",
                     isActive(item.sectionId) ? "scale-100 opacity-100" : "scale-0 opacity-0",
                   )}
                   aria-hidden="true"
@@ -135,8 +135,8 @@ export function Navbar() {
 
           <div className="flex items-center gap-2 sm:gap-3">
             <span className="hidden items-center gap-2 xl:flex">
-              <span className="status-dot size-1.5 rounded-full bg-lime" aria-hidden="true" />
-              <span className="eyebrow text-[0.6rem] text-fog">{site.availability}</span>
+              <span className="status-dot size-1.5 rounded-full bg-flare" aria-hidden="true" />
+              <span className="meta text-bone/55">{site.availability}</span>
             </span>
 
             <Magnetic className="hidden sm:inline-flex">
@@ -145,7 +145,7 @@ export function Navbar() {
                 size="md"
                 href="/#contact"
                 onClick={(event) => navigate(event, "/#contact")}
-                className="!py-2.5 !text-[0.7rem]"
+                className="px-4 py-2.5 text-[0.6rem] tracking-[0.16em]"
               >
                 Let&apos;s Talk
               </Button>
@@ -157,7 +157,7 @@ export function Navbar() {
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? "Close menu" : "Open menu"}
-              className="relative flex size-11 items-center justify-center rounded-full border border-white/15 text-white transition-colors hover:border-lime/60 hover:text-lime lg:hidden"
+              className="relative flex size-10 items-center justify-center border border-bone/20 text-bone transition-colors hover:border-bone/50 lg:hidden"
             >
               <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
               <span

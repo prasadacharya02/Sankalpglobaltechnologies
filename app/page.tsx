@@ -2,6 +2,7 @@ import { Hero } from "@/components/hero/Hero";
 import { About } from "@/components/sections/About";
 import { Services } from "@/components/sections/Services";
 import { WhyUs } from "@/components/sections/WhyUs";
+import { DetailStrip } from "@/components/sections/DetailStrip";
 import { ImageBreak } from "@/components/sections/ImageBreak";
 import { AccentRibbon } from "@/components/sections/AccentRibbon";
 import { Work } from "@/components/sections/Work";
@@ -16,6 +17,7 @@ export default function HomePage() {
       <Services />
       <ImageBreak />
       <WhyUs />
+      <DetailStrip />
       <AccentRibbon />
       <Work />
       <Process />

@@ -13,7 +13,7 @@ type BaseFieldProps = {
 };
 
 const fieldBase =
-  "w-full border-0 border-b border-white/15 bg-transparent px-0 py-3 text-sm text-white placeholder:text-white/50 transition-colors duration-300 focus:border-lime focus:outline-none focus-visible:outline-none disabled:opacity-50";
+  "w-full border-0 border-b border-bone/18 bg-transparent px-0 py-3 text-sm text-bone placeholder:text-bone/50 transition-colors duration-300 focus:border-bone focus:outline-none focus-visible:outline-none disabled:opacity-50";
 
 export function TextField({
   label,
@@ -43,9 +43,9 @@ export function TextField({
 
   return (
     <div className={cn("flex flex-col gap-1", className)}>
-      <label htmlFor={id} className="text-[0.58rem] font-semibold uppercase tracking-[0.2em] text-ash">
+      <label htmlFor={id} className="text-[0.55rem] font-medium uppercase tracking-[0.2em] text-ash">
         {label}
-        {required ? <span className="ml-1 text-lime">*</span> : <span className="ml-1 text-white/50">(optional)</span>}
+        {required ? <span className="ml-1 text-lime">*</span> : <span className="ml-1 text-bone/50">(optional)</span>}
       </label>
       <input
         id={id}
@@ -62,7 +62,7 @@ export function TextField({
         aria-describedby={error ? errorId : undefined}
         className={cn(fieldBase, error && "border-red-400/70")}
       />
-      {hint && !error ? <p className="text-[0.6rem] text-white/50">{hint}</p> : null}
+      {hint && !error ? <p className="text-[0.6rem] text-bone/60">{hint}</p> : null}
       {error ? (
         <p id={errorId} role="alert" className="text-[0.65rem] text-red-400">
           {error}
@@ -96,12 +96,12 @@ export function TextAreaField({
   return (
     <div className={cn("flex flex-col gap-1", className)}>
       <div className="flex items-baseline justify-between gap-4">
-        <label htmlFor={id} className="text-[0.58rem] font-semibold uppercase tracking-[0.2em] text-ash">
+        <label htmlFor={id} className="text-[0.55rem] font-medium uppercase tracking-[0.2em] text-ash">
           {label}
           {required ? <span className="ml-1 text-lime">*</span> : null}
         </label>
         {maxLength ? (
-          <span className="text-[0.55rem] tabular-nums text-white/50">
+          <span className="text-[0.55rem] tabular-nums text-bone/60">
             {value.length}/{maxLength}
           </span>
         ) : null}
@@ -150,7 +150,7 @@ export function SelectField({
 
   return (
     <div className={cn("flex flex-col gap-1", className)}>
-      <label htmlFor={id} className="text-[0.58rem] font-semibold uppercase tracking-[0.2em] text-ash">
+      <label htmlFor={id} className="text-[0.55rem] font-medium uppercase tracking-[0.2em] text-ash">
         {label}
         {required ? <span className="ml-1 text-lime">*</span> : null}
       </label>
@@ -166,15 +166,15 @@ export function SelectField({
           className={cn(
             fieldBase,
             "appearance-none pr-8",
-            !value && "text-white/55",
+            !value && "text-bone/55",
             error && "border-red-400/70",
           )}
         >
-          <option value="" disabled className="bg-charcoal text-white/50">
+          <option value="" disabled className="bg-charcoal text-bone/60">
             {placeholder}
           </option>
           {options.map((option) => (
-            <option key={option} value={option} className="bg-charcoal text-white">
+            <option key={option} value={option} className="bg-charcoal text-bone">
               {option}
             </option>
           ))}

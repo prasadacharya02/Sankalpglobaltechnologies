@@ -81,14 +81,14 @@ export function Services() {
     <section
       id="services"
       ref={sectionRef}
-      className="relative overflow-hidden border-y border-white/8 bg-obsidian py-20 lg:flex lg:h-[100svh] lg:flex-col lg:justify-center lg:py-8"
+      className="relative overflow-hidden border-y border-bone/10 bg-obsidian py-16 lg:flex lg:h-[100svh] lg:flex-col lg:justify-center lg:py-8"
     >
       <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(80%_60%_at_15%_0%,rgba(201,255,61,0.07),transparent_60%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(80%_60%_at_15%_0%,rgba(226,205,171,0.07),transparent_60%)]"
         aria-hidden="true"
       />
       <span
-        className="pointer-events-none absolute -top-10 left-0 select-none font-display text-[22vw] uppercase leading-none text-white/[0.02]"
+        className="pointer-events-none absolute -top-14 left-0 select-none font-display text-[24vw] uppercase leading-none tracking-[-0.06em] text-bone/[0.025]"
         aria-hidden="true"
       >
         Services
@@ -98,11 +98,11 @@ export function Services() {
         {/* Header */}
         <div className="flex flex-wrap items-end justify-between gap-8">
           <div>
-            <p className="eyebrow text-lime">02 — Services</p>
+            <p className="meta text-bone/80">02 — Services</p>
             <RevealText
               as="h2"
               text={"WHAT WE ~BUILD~."}
-              className="display-lg mt-4 uppercase text-white"
+              className="display-lg mt-5 uppercase text-bone"
               stagger={0.08}
             />
           </div>
@@ -133,24 +133,24 @@ export function Services() {
             {services.map((service) => (
               <article
                 key={service.id}
-                className="group relative flex h-[26rem] w-[78vw] shrink-0 snap-center flex-col justify-between overflow-hidden border border-white/10 bg-gradient-to-br from-charcoal to-obsidian p-6 transition-[border-color,background-color,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-lime/40 sm:w-[55vw] md:h-[27rem] md:p-8 lg:h-[clamp(21.5rem,47vh,26rem)] lg:p-6 lg:w-[clamp(19rem,29vw,25rem)]"
+                className="group relative flex h-[26rem] w-[78vw] shrink-0 snap-center flex-col justify-between overflow-hidden border border-bone/12 bg-gradient-to-br from-charcoal via-obsidian to-ink p-6 transition-[border-color,transform] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-bone/35 sm:w-[55vw] md:h-[27rem] md:p-8 lg:h-[clamp(21.5rem,47vh,26rem)] lg:p-6 lg:w-[clamp(19rem,29vw,25rem)]"
               >
                 <div
-                  className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_100%_at_0%_0%,rgba(201,255,61,0.12),transparent_55%)] opacity-0 transition-opacity duration-700 group-hover:opacity-100"
+                  className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_100%_at_0%_0%,rgba(226,205,171,0.12),transparent_55%)] opacity-0 transition-opacity duration-700 group-hover:opacity-100"
                   aria-hidden="true"
                 />
 
                 <div className="relative flex items-start justify-between">
-                  <span className="font-display text-xs tabular-nums tracking-[0.2em] text-lime/80">
+                  <span className="font-display text-[0.65rem] tabular-nums tracking-[0.2em] text-bone/55">
                     {service.index}
                   </span>
-                  <span className="flex size-11 items-center justify-center rounded-full border border-white/12 text-white/80 transition-all duration-500 group-hover:border-lime/50 group-hover:text-lime">
+                  <span className="flex size-11 items-center justify-center rounded-full border border-bone/15 text-bone/70 transition-all duration-500 group-hover:border-bone/40 group-hover:text-bone">
                     <ServiceIcon name={service.icon} className="size-5" />
                   </span>
                 </div>
 
                 <div className="relative">
-                  <h3 className="font-display text-[1.45rem] leading-tight tracking-tight text-white transition-colors duration-500 group-hover:text-lime md:text-[1.6rem]">
+                  <h3 className="font-display text-[1.4rem] font-normal leading-[1.05] tracking-[-0.03em] text-bone md:text-[1.55rem]">
                     {service.title}
                   </h3>
                   <p className="mt-3 text-[0.82rem] leading-relaxed text-fog md:text-[0.85rem]">
@@ -170,7 +170,7 @@ export function Services() {
                     {service.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="border border-white/10 px-2 py-1 text-[0.58rem] font-semibold uppercase tracking-[0.14em] text-white/50"
+                        className="border border-bone/12 px-2 py-1 text-[0.55rem] font-medium uppercase tracking-[0.16em] text-bone/55"
                       >
                         {tag}
                       </span>
@@ -181,12 +181,12 @@ export function Services() {
             ))}
 
             {/* End card */}
-            <div className="flex h-[26rem] w-[78vw] shrink-0 snap-center flex-col justify-between border border-lime/25 bg-lime/[0.04] p-7 sm:w-[55vw] md:h-[27rem] md:p-8 lg:h-[clamp(21.5rem,47vh,26rem)] lg:p-6 lg:w-[clamp(19rem,29vw,25rem)]">
-              <span className="font-display text-xs uppercase tracking-[0.24em] text-lime">
+            <div className="flex h-[26rem] w-[78vw] shrink-0 snap-center flex-col justify-between border border-bone/25 bg-bone/[0.035] p-7 sm:w-[55vw] md:h-[27rem] md:p-8 lg:h-[clamp(21.5rem,47vh,26rem)] lg:p-6 lg:w-[clamp(19rem,29vw,25rem)]">
+              <span className="meta text-bone/70">
                 Next step
               </span>
               <div>
-                <p className="font-display text-3xl leading-[0.95] tracking-tight text-white">
+                <p className="font-display text-3xl leading-[0.95] tracking-tight text-bone">
                   Have something <span className="accent-serif text-lime">in mind?</span>
                 </p>
                 <p className="mt-4 text-sm leading-relaxed text-fog">
@@ -216,11 +216,11 @@ export function Services() {
           </div>
 
           <div className="flex items-center gap-4">
-            <span className="font-display text-[0.65rem] tabular-nums tracking-[0.2em] text-white/70">
+            <span className="font-display text-[0.62rem] tabular-nums tracking-[0.2em] text-bone/70">
               <span ref={counterRef}>01</span>
               <span className="text-ash"> / {String(services.length).padStart(2, "0")}</span>
             </span>
-            <span className="relative hidden h-px w-40 overflow-hidden bg-white/12 lg:block" aria-hidden="true">
+            <span className="relative hidden h-px w-40 overflow-hidden bg-bone/12 lg:block" aria-hidden="true">
               <span ref={progressRef} className="absolute inset-0 origin-left scale-x-[0.02] bg-lime" />
             </span>
           </div>

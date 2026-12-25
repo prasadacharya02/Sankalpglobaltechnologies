@@ -49,9 +49,9 @@ app/
   globals.css             Design system: tokens, utilities, motion primitives
 
 components/
-  hero/                   Cinematic hero + canvas particle field
-  sections/               About, Services, ImageBreak, WhyUs, AccentRibbon, Work,
-                          Process, Contact, CtaBand
+  hero/                   Framed cinematic hero: live meta row, mirrored display type
+  sections/               About, Services, ImageBreak, WhyUs, DetailStrip, AccentRibbon,
+                          Work, Process, Contact, CtaBand
   work/                   Portfolio grid + project card
   contact/                Accessible form + field primitives
   layout/                 Navbar, mobile menu, footer, cursor, scroll progress
@@ -67,6 +67,21 @@ lib/
   hooks/                  Lenis provider, reduced motion, media queries
   gsap.ts                 Single GSAP plugin registration point
 ```
+
+---
+
+## Design language
+
+The page is graded like a film still: warm near-black (`ink`), bone type, champagne accents, and a
+single electric-green signal (`flare`) reserved for live status and focus rings. One neutral
+grotesque — Instrument Sans, variable weight plus true italic — carries everything from 10 px
+micro-caps to 9 rem display lines.
+
+Layout follows a hairline system rather than boxes: the full-viewport `frame` utility, `meta`
+micro-caps labels, numbered section indices (`01 — About`), spec-style stat rows and sharp,
+unrounded imagery. Sections open with oversized mixed-weight type; body copy stays small and quiet
+so contrast between scale does the work. Every palette token, utility and motion primitive lives in
+`app/globals.css` under `@theme` / `@utility`.
 
 ---
 
@@ -132,5 +147,5 @@ detail pages automatically.
   above-the-fold art.
 * Metadata, Open Graph, Twitter cards, canonical URLs, `sitemap.xml`, `robots.txt` and
   Organization JSON-LD.
-* GSAP contexts and ScrollTriggers are reverted on unmount; listeners are torn down; animations
-  pause when the tab is hidden or the hero leaves the viewport.
+* GSAP contexts and ScrollTriggers are reverted on unmount; listeners are torn down; hover and
+  pointer effects are gated behind `(pointer: fine)`.

@@ -86,7 +86,7 @@ export default async function ProjectPage({ params }: PageProps) {
   };
 
   return (
-    <article className="pt-[76px]">
+    <article className="pt-[var(--header-height)]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(projectSchema) }}
@@ -94,7 +94,7 @@ export default async function ProjectPage({ params }: PageProps) {
       {/* Header */}
       <header className="shell relative pb-12 pt-10 md:pt-16">
         <div
-          className="pointer-events-none absolute inset-x-0 top-0 h-[26rem] bg-[radial-gradient(60%_100%_at_20%_-20%,rgba(201,255,61,0.1),transparent_65%)]"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[26rem] bg-[radial-gradient(60%_100%_at_20%_-20%,rgba(226,205,171,0.1),transparent_65%)]"
           aria-hidden="true"
         />
 
@@ -109,7 +109,7 @@ export default async function ProjectPage({ params }: PageProps) {
 
           <div className="mt-10 grid items-end gap-8 lg:grid-cols-12">
             <div className="lg:col-span-8">
-              <p className="eyebrow text-lime">
+              <p className="meta text-bone/75">
                 {project.category} — {project.year}
                 {project.isConcept ? " · Concept study" : ""}
               </p>
@@ -118,7 +118,7 @@ export default async function ProjectPage({ params }: PageProps) {
                 trigger="load"
                 delay={0.08}
                 text={project.title}
-                className="display-lg mt-4 uppercase text-white"
+                className="display-lg mt-4 uppercase text-bone"
                 stagger={0.05}
               />
               <p className="accent-serif mt-3 text-xl text-lime md:text-2xl">{project.subtitle}</p>
@@ -132,7 +132,7 @@ export default async function ProjectPage({ params }: PageProps) {
                 {project.tags.map((tag) => (
                   <li
                     key={tag}
-                    className="border border-white/12 px-2.5 py-1.5 text-[0.56rem] font-semibold uppercase tracking-[0.14em] text-white/55"
+                    className="border border-bone/12 px-2.5 py-1.5 text-[0.56rem] font-semibold uppercase tracking-[0.14em] text-bone/55"
                   >
                     {tag}
                   </li>
@@ -149,7 +149,7 @@ export default async function ProjectPage({ params }: PageProps) {
           src={project.cover}
           alt={project.coverAlt}
           priority
-          className="aspect-[16/10] w-full rounded-[1.5rem] border border-white/10 bg-charcoal md:aspect-[16/8]"
+          className="aspect-[16/10] w-full rounded-[3px] border border-bone/10 bg-charcoal md:aspect-[16/8]"
           sizes="(max-width: 1024px) 100vw, 90vw"
           quality={86}
           strength={5}
@@ -164,19 +164,19 @@ export default async function ProjectPage({ params }: PageProps) {
               <dt className="text-[0.55rem] font-semibold uppercase tracking-[0.2em] text-ash">
                 Client
               </dt>
-              <dd className="mt-1.5 text-sm text-white/85">{project.client}</dd>
+              <dd className="mt-1.5 text-sm text-bone/85">{project.client}</dd>
             </div>
             <div>
               <dt className="text-[0.55rem] font-semibold uppercase tracking-[0.2em] text-ash">
                 Year
               </dt>
-              <dd className="mt-1.5 text-sm text-white/85">{project.year}</dd>
+              <dd className="mt-1.5 text-sm text-bone/85">{project.year}</dd>
             </div>
             <div>
               <dt className="text-[0.55rem] font-semibold uppercase tracking-[0.2em] text-ash">
                 Category
               </dt>
-              <dd className="mt-1.5 text-sm text-white/85">{project.category}</dd>
+              <dd className="mt-1.5 text-sm text-bone/85">{project.category}</dd>
             </div>
             <div>
               <dt className="text-[0.55rem] font-semibold uppercase tracking-[0.2em] text-ash">
@@ -184,7 +184,7 @@ export default async function ProjectPage({ params }: PageProps) {
               </dt>
               <dd className="mt-1.5 space-y-1">
                 {project.services.map((service) => (
-                  <span key={service} className="block text-sm text-white/85">
+                  <span key={service} className="block text-sm text-bone/85">
                     {service}
                   </span>
                 ))}
@@ -194,7 +194,7 @@ export default async function ProjectPage({ params }: PageProps) {
               <dt className="text-[0.55rem] font-semibold uppercase tracking-[0.2em] text-ash">
                 Status
               </dt>
-              <dd className="mt-1.5 text-sm text-white/85">
+              <dd className="mt-1.5 text-sm text-bone/85">
                 {project.isConcept ? "Concept study" : "Delivered"}
               </dd>
             </div>
@@ -202,13 +202,13 @@ export default async function ProjectPage({ params }: PageProps) {
         </div>
 
         <div className="lg:col-span-8 lg:col-start-5">
-          <div className="space-y-12 border-t border-white/8">
+          <div className="space-y-12 border-t border-bone/8">
             {narrativeSections.map((section) => (
-              <div key={section.key} className="border-b border-white/8 pb-12">
+              <div key={section.key} className="border-b border-bone/8 pb-12">
                 <h2 className="text-[0.6rem] font-semibold uppercase tracking-[0.24em] text-lime">
                   {section.label}
                 </h2>
-                <LineReveal className="mt-4 max-w-2xl text-[1.05rem] leading-relaxed text-white/85 md:text-lg">
+                <LineReveal className="mt-4 max-w-2xl text-[1.05rem] leading-relaxed text-bone/85 md:text-lg">
                   {project[section.key]}
                 </LineReveal>
               </div>
@@ -220,7 +220,7 @@ export default async function ProjectPage({ params }: PageProps) {
               </h2>
               <ul className="mt-5 grid gap-3 sm:grid-cols-2">
                 {project.highlights.map((highlight) => (
-                  <li key={highlight} className="flex items-start gap-3 border border-white/8 bg-white/[0.02] p-4">
+                  <li key={highlight} className="flex items-start gap-3 border border-bone/8 bg-bone/[0.02] p-4">
                     <Check className="mt-0.5 size-4 shrink-0 text-lime" aria-hidden="true" />
                     <span className="text-[0.82rem] leading-relaxed text-fog">{highlight}</span>
                   </li>
@@ -229,7 +229,7 @@ export default async function ProjectPage({ params }: PageProps) {
             </div>
 
             {project.isConcept ? (
-              <p className="border border-white/10 bg-white/[0.02] p-5 text-[0.72rem] leading-relaxed text-ash">
+              <p className="border border-bone/10 bg-bone/[0.02] p-5 text-[0.72rem] leading-relaxed text-ash">
                 This project is a self-initiated concept study created to explore a problem space.
                 It is not a client engagement, and no client data is represented.
               </p>
@@ -239,17 +239,17 @@ export default async function ProjectPage({ params }: PageProps) {
       </section>
 
       {/* Next project */}
-      <section className="shell border-t border-white/8 py-16 md:py-24">
+      <section className="shell border-t border-bone/8 py-16 md:py-24">
         <div className="mb-10 flex items-end justify-between gap-6">
           <div>
-            <p className="eyebrow text-lime">Next project</p>
-            <h2 className="mt-3 font-display text-2xl uppercase tracking-tight text-white md:text-3xl">
+            <p className="meta text-bone/75">Next project</p>
+            <h2 className="mt-3 font-display text-2xl uppercase tracking-tight text-bone md:text-3xl">
               Keep exploring
             </h2>
           </div>
           <Link
             href="/work"
-            className="link-line hidden text-[0.6rem] font-semibold uppercase tracking-[0.18em] text-white/60 hover:text-lime sm:block"
+            className="link-line hidden text-[0.6rem] font-semibold uppercase tracking-[0.18em] text-bone/60 hover:text-lime sm:block"
           >
             View all projects
           </Link>

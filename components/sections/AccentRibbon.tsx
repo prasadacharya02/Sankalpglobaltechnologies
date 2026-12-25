@@ -6,7 +6,7 @@ import { Marquee } from "@/components/ui/Marquee";
  */
 export function AccentRibbon() {
   return (
-    <div className="relative overflow-hidden border-y border-lime/30 bg-lime py-4 text-ink">
+    <div className="relative overflow-hidden border-y border-bone/20 bg-lime py-3.5 text-ink">
       <Marquee
         items={[
           "From Idea to Impact",
@@ -19,8 +19,8 @@ export function AccentRibbon() {
           "Growth",
         ]}
         duration={46}
-        itemClassName="font-display text-[0.8rem] font-medium uppercase tracking-[0.2em] md:text-sm"
-        separator={<span className="inline-block size-1.5 rounded-full bg-ink/50" />}
+        itemClassName="font-display text-[0.7rem] font-medium uppercase tracking-[0.24em] md:text-[0.78rem]"
+        separator={<span className="inline-block size-1 rounded-full bg-ink/45" />}
       />
     </div>
   );

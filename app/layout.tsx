@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/space-grotesk";
-import "@fontsource-variable/manrope";
-import "@fontsource/instrument-serif/400-italic.css";
+import "@fontsource-variable/instrument-sans";
+import "@fontsource-variable/instrument-sans/wght-italic.css";
 import "./globals.css";
 
 import { Navbar } from "@/components/layout/Navbar";
@@ -79,7 +78,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#050604",
+  themeColor: "#0a0806",
   colorScheme: "dark",
   width: "device-width",
   initialScale: 1,

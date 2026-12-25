@@ -5,41 +5,49 @@
    ========================================================================== */
 
 @theme {
-  /* Palette */
-  --color-ink: #050604;
-  --color-obsidian: #080a07;
-  --color-charcoal: #0c0f0b;
-  --color-surface: #11150f;
-  --color-lime: #c9ff3d;
-  --color-lime-soft: #e6ffa3;
+  /* Palette — warm cinematic neutrals (bone, sand, umber) with one green signal. */
+  --color-ink: #0a0806;
+  --color-obsidian: #0d0a07;
+  --color-charcoal: #141009;
+  --color-surface: #1a1510;
+
+  /* `lime` is the page's warm accent so existing accents read as champagne. */
+  --color-lime: #e2cdab;
+  --color-lime-soft: #f3e7d2;
+  --color-bone: #f4efe6;
+  --color-sand: #d6c4a8;
+  /* Brand green, reserved for tiny signals only. */
+  --color-flare: #c9ff3d;
   --color-mint: #3ef2a4;
-  --color-fog: #a8b0a1;
-  --color-ash: #868e80;
+  --color-fog: #b7ab99;
+  --color-ash: #8d8171;
 
   /* Typography */
-  --font-display: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-display: "Instrument Sans Variable", "Helvetica Neue", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Instrument Sans Variable", "Helvetica Neue", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
 
   /* Motion */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out-quint: cubic-bezier(0.83, 0, 0.17, 1);
 
   /* Fluid display scale */
-  --text-display-sm: clamp(1.9rem, 4.2vw, 3.4rem);
-  --text-display: clamp(2.25rem, 3.9vw, 4.5rem);
-  --text-display-lg: clamp(3rem, 8.6vw, 8.5rem);
+  --text-display-sm: clamp(1.75rem, 3.6vw, 3rem);
+  --text-display: clamp(2.15rem, 4.4vw, 5rem);
+  --text-display-lg: clamp(2.6rem, 6.4vw, 6.4rem);
 }
 
 @layer base {
   :root {
     color-scheme: dark;
-    --header-height: 76px;
-    --page-x: clamp(1.25rem, 4.5vw, 5.5rem);
+    --header-height: 68px;
+    --page-x: clamp(1.25rem, 4vw, 4.5rem);
+    --hairline: color-mix(in oklab, #f4efe6 14%, transparent);
+    --hairline-soft: color-mix(in oklab, #f4efe6 8%, transparent);
   }
 
   * {
-    border-color: color-mix(in oklab, white 8%, transparent);
+    border-color: var(--hairline-soft);
   }
 
   html {
@@ -50,7 +58,7 @@
 
   body {
     background-color: var(--color-ink);
-    color: #f4f6f0;
+    color: var(--color-bone);
     font-family: var(--font-sans);
     font-weight: 400;
     -webkit-font-smoothing: antialiased;
@@ -64,7 +72,7 @@
   h4 {
     font-family: var(--font-display);
     font-weight: 500;
-    letter-spacing: -0.035em;
+    letter-spacing: -0.038em;
     line-height: 0.94;
     text-wrap: balance;
   }
@@ -74,12 +82,12 @@
   }
 
   ::selection {
-    background: var(--color-lime);
+    background: var(--color-flare);
     color: var(--color-ink);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-lime);
+    outline: 2px solid var(--color-flare);
     outline-offset: 4px;
     border-radius: 2px;
   }
@@ -87,7 +95,7 @@
   /* Scrollbar */
   * {
     scrollbar-width: thin;
-    scrollbar-color: color-mix(in oklab, var(--color-lime) 45%, transparent) transparent;
+    scrollbar-color: color-mix(in oklab, var(--color-sand) 40%, transparent) transparent;
   }
   ::-webkit-scrollbar {
     width: 8px;
@@ -97,7 +105,7 @@
     background: var(--color-ink);
   }
   ::-webkit-scrollbar-thumb {
-    background: color-mix(in oklab, var(--color-lime) 35%, #2a2f26);
+    background: color-mix(in oklab, var(--color-sand) 32%, #241c13);
     border-radius: 999px;
   }
 }
@@ -121,24 +129,36 @@ html.lenis body {
 @utility shell {
   width: 100%;
   margin-inline: auto;
-  max-width: 1680px;
+  max-width: 1720px;
   padding-inline: var(--page-x);
 }
 
 @utility eyebrow {
   font-family: var(--font-sans);
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.24em;
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--color-fog);
+  line-height: 1.2;
+  color: var(--color-ash);
+}
+
+/* Micro-caps meta label — the site's connective tissue. */
+@utility meta {
+  font-family: var(--font-sans);
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  color: var(--color-ash);
 }
 
 @utility hairline {
   background-image: linear-gradient(
     to right,
     transparent,
-    color-mix(in oklab, white 14%, transparent),
+    color-mix(in oklab, #f4efe6 16%, transparent),
     transparent
   );
   height: 1px;
@@ -146,18 +166,36 @@ html.lenis body {
 }
 
 /* ---------- Typography helpers ---------- */
+@utility display-hero {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 8.1vw, 9rem);
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+@utility display-hero-sm {
+  font-family: var(--font-display);
+  font-size: clamp(2.05rem, 6vw, 8.5rem);
+  line-height: 0.86;
+  letter-spacing: -0.05em;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
 @utility display-xl {
   font-family: var(--font-display);
   font-size: var(--text-display-lg);
-  line-height: 0.86;
-  letter-spacing: -0.05em;
+  line-height: 0.88;
+  letter-spacing: -0.048em;
   font-weight: 500;
 }
 
 @utility display-lg {
   font-family: var(--font-display);
   font-size: var(--text-display);
-  line-height: 0.9;
+  line-height: 0.92;
   letter-spacing: -0.045em;
   font-weight: 500;
 }
@@ -165,13 +203,13 @@ html.lenis body {
 @utility display-sm {
   font-family: var(--font-display);
   font-size: var(--text-display-sm);
-  line-height: 0.95;
+  line-height: 0.96;
   letter-spacing: -0.04em;
   font-weight: 500;
 }
 
 @utility accent-serif {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-style: italic;
   font-weight: 400;
   letter-spacing: -0.02em;
@@ -179,7 +217,7 @@ html.lenis body {
 
 @utility text-outline {
   color: transparent;
-  -webkit-text-stroke: 1px color-mix(in oklab, white 45%, transparent);
+  -webkit-text-stroke: 1px color-mix(in oklab, var(--color-bone) 58%, transparent);
 }
 
 /* ---------- Surfaces & effects ---------- */
@@ -201,16 +239,25 @@ html.lenis body {
   inset: 0;
   z-index: 2;
   pointer-events: none;
-  opacity: 0.045;
+  opacity: 0.035;
   mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.9'/%3E%3C/svg%3E");
 }
 
 @utility grid-lines {
   background-image:
-    linear-gradient(to right, color-mix(in oklab, white 4%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in oklab, white 4%, transparent) 1px, transparent 1px);
+    linear-gradient(to right, color-mix(in oklab, #f4efe6 4%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, #f4efe6 4%, transparent) 1px, transparent 1px);
   background-size: 96px 96px;
+}
+
+/* Inset hairline frame — the Jesko signature. */
+@utility frame {
+  position: absolute;
+  inset: clamp(0.5rem, 1vw, 0.9rem);
+  border: 1px solid color-mix(in oklab, #f4efe6 16%, transparent);
+  pointer-events: none;
+  z-index: 30;
 }
 
 /* Animated link underline */

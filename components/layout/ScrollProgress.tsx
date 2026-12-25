@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-/** Thin lime progress line pinned to the very top of the viewport. */
+/** Thin reading-progress line pinned to the very top of the viewport. */
 export function ScrollProgress() {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -36,10 +36,10 @@ export function ScrollProgress() {
   }, []);
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 top-0 z-[70] h-px bg-white/5" aria-hidden="true">
+    <div className="pointer-events-none fixed inset-x-0 top-0 z-[70] h-px bg-bone/5" aria-hidden="true">
       <div
         ref={ref}
-        className="h-full origin-left scale-x-0 bg-gradient-to-r from-lime via-lime to-mint"
+        className="h-full origin-left scale-x-0 bg-gradient-to-r from-lime via-lime to-flare"
       />
     </div>
   );

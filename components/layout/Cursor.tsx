@@ -5,7 +5,7 @@ import { gsap } from "@/lib/gsap";
 import { usePrefersReducedMotion } from "@/lib/hooks/use-prefers-reduced-motion";
 
 /**
- * Bespoke cursor: a small lime dot plus a trailing ring that reacts to
+ * Bespoke cursor: a small bone dot plus a trailing ring that reacts to
  * interactive elements ([data-cursor]). Pointer-fine devices only.
  */
 export function Cursor() {
@@ -76,11 +76,11 @@ export function Cursor() {
     <div className="pointer-events-none fixed inset-0 z-[80] hidden md:block" aria-hidden="true">
       <div
         ref={ringRef}
-        className="absolute left-0 top-0 size-9 rounded-full border border-white/35 opacity-0 transition-[width,height,border-color,background-color] duration-300 [&.is-active]:size-12 [&.is-active]:border-lime/70 [&.is-hover]:bg-lime/10"
+        className="absolute left-0 top-0 size-9 rounded-full border border-bone/35 opacity-0 transition-[width,height,border-color,background-color] duration-300 [&.is-active]:size-12 [&.is-active]:border-bone/70 [&.is-hover]:bg-bone/[0.08]"
       />
       <div
         ref={dotRef}
-        className="absolute left-0 top-0 size-1.5 rounded-full bg-lime opacity-0 [&.is-hidden]:opacity-0"
+        className="absolute left-0 top-0 size-1.5 rounded-full bg-bone opacity-0 [&.is-hidden]:opacity-0"
       />
     </div>
   );

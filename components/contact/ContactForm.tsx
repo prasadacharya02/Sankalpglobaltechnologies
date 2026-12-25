@@ -148,7 +148,7 @@ export function ContactForm() {
               <span className="flex size-12 items-center justify-center rounded-full bg-lime text-ink">
                 <CircleCheck className="size-6" aria-hidden="true" />
               </span>
-              <h3 className="mt-7 font-display text-3xl uppercase leading-none tracking-tight text-white md:text-4xl">
+              <h3 className="mt-7 font-display text-3xl uppercase leading-none tracking-tight text-bone md:text-4xl">
                 Message received.
               </h3>
               <p className="mt-4 max-w-md text-sm leading-relaxed text-fog">
@@ -156,7 +156,7 @@ export function ContactForm() {
                   "Thanks for the detail — we will read it properly and reply within 1–2 business days."}
               </p>
               {feedback.reference ? (
-                <p className="mt-5 inline-flex items-center gap-2 border border-white/12 px-3 py-2 text-[0.6rem] font-semibold uppercase tracking-[0.18em] text-white/60">
+                <p className="mt-5 inline-flex items-center gap-2 border border-bone/12 px-3 py-2 text-[0.6rem] font-semibold uppercase tracking-[0.18em] text-bone/60">
                   Reference
                   <span className="tabular-nums text-lime">{feedback.reference}</span>
                 </p>
@@ -169,7 +169,7 @@ export function ContactForm() {
               </Button>
               <a
                 href={`mailto:${site.email}`}
-                className="link-line inline-flex items-center gap-2 text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-white/70 hover:text-lime"
+                className="link-line inline-flex items-center gap-2 text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-bone/70 hover:text-lime"
               >
                 {site.email}
                 <ArrowUpRight className="size-3.5" aria-hidden="true" />

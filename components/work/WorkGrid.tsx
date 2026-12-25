@@ -26,7 +26,7 @@ export function WorkGrid({ withFilters = true, limit, className }: WorkGridProps
   return (
     <div className={className}>
       {withFilters ? (
-        <div className="flex flex-wrap items-center justify-between gap-4 border-y border-white/8 py-4">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-y border-bone/10 py-4">
           <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter projects by category">
             {projectCategories.map((category) => {
               const active = filter === category;
@@ -42,17 +42,17 @@ export function WorkGrid({ withFilters = true, limit, className }: WorkGridProps
                   onClick={() => setFilter(category)}
                   aria-pressed={active}
                   className={cn(
-                    "relative flex items-center gap-2 rounded-full border px-4 py-2 text-[0.62rem] font-semibold uppercase tracking-[0.16em] transition-all duration-400",
+                    "relative flex items-center gap-2 rounded-full border px-3.5 py-2 text-[0.6rem] font-medium uppercase tracking-[0.16em] transition-all duration-500",
                     active
-                      ? "border-lime bg-lime text-ink"
-                      : "border-white/12 text-white/60 hover:border-white/30 hover:text-white",
+                      ? "border-bone bg-bone text-ink"
+                      : "border-bone/15 text-bone/55 hover:border-bone/35 hover:text-bone",
                   )}
                 >
                   {category}
                   <span
                     className={cn(
                       "text-[0.55rem] tabular-nums",
-                      active ? "text-ink/60" : "text-white/50",
+                      active ? "text-ink/60" : "text-bone/60",
                     )}
                   >
                     {String(count).padStart(2, "0")}
@@ -62,7 +62,7 @@ export function WorkGrid({ withFilters = true, limit, className }: WorkGridProps
             })}
           </div>
 
-          <p className="text-[0.6rem] uppercase tracking-[0.2em] text-ash" aria-live="polite">
+          <p className="text-[0.58rem] font-medium uppercase tracking-[0.2em] text-ash" aria-live="polite">
             {String(visibleProjects.length).padStart(2, "0")} projects
           </p>
         </div>

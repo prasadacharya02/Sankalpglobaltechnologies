@@ -22,22 +22,22 @@ export const metadata: Metadata = {
 
 export default function WorkPage() {
   return (
-    <div className="pt-[76px]">
+    <div className="pt-[var(--header-height)]">
       <section className="relative overflow-hidden py-16 md:py-24">
         <div
-          className="pointer-events-none absolute inset-x-0 top-0 h-[30rem] bg-[radial-gradient(70%_100%_at_50%_-20%,rgba(201,255,61,0.12),transparent_65%)]"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[30rem] bg-[radial-gradient(70%_100%_at_50%_-20%,rgba(226,205,171,0.12),transparent_65%)]"
           aria-hidden="true"
         />
         <div className="shell relative">
           <nav aria-label="Breadcrumb" className="mb-10">
-            <ol className="flex items-center gap-2 text-[0.6rem] font-semibold uppercase tracking-[0.18em] text-ash">
+            <ol className="flex items-center gap-2 text-[0.58rem] font-medium uppercase tracking-[0.2em] text-ash">
               <li>
                 <Link href="/" className="transition-colors hover:text-lime">
                   Home
                 </Link>
               </li>
               <li aria-hidden="true">/</li>
-              <li className="text-white/80" aria-current="page">
+              <li className="text-bone/80" aria-current="page">
                 Work
               </li>
             </ol>
@@ -45,7 +45,7 @@ export default function WorkPage() {
 
           <div className="grid items-end gap-10 lg:grid-cols-12">
             <div className="lg:col-span-8">
-              <p className="eyebrow text-lime">
+              <p className="meta text-bone/75">
                 Project archive — {String(projects.length).padStart(2, "0")} entries
               </p>
               <RevealText
@@ -53,7 +53,7 @@ export default function WorkPage() {
                 trigger="load"
                 delay={0.1}
                 text={"SELECTED ~WORK~."}
-                className="display-lg mt-4 uppercase text-white"
+                className="display-lg mt-5 uppercase text-bone"
                 stagger={0.08}
               />
             </div>
@@ -64,7 +64,7 @@ export default function WorkPage() {
               </LineReveal>
               <Link
                 href="/#contact"
-                className="group mt-6 inline-flex items-center gap-2 text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-white/70 transition-colors hover:text-lime"
+                className="group mt-6 inline-flex items-center gap-2 text-[0.6rem] font-medium uppercase tracking-[0.2em] text-bone/70 transition-colors hover:text-bone"
               >
                 Start a project
                 <ArrowUpRight className="size-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

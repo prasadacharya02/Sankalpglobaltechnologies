@@ -93,11 +93,11 @@ export function MobileMenu({ open, onClose, onNavigate }: MobileMenuProps) {
           aria-label="Site navigation"
         >
           <div
-            className="pointer-events-none absolute -right-24 top-1/4 size-[28rem] rounded-full bg-lime/10 blur-[110px]"
+            className="pointer-events-none absolute -right-24 top-1/4 size-[28rem] rounded-full bg-lime/[0.07] blur-[120px]"
             aria-hidden="true"
           />
 
-          <div className="relative flex h-[76px] items-center justify-between px-[var(--page-x)]">
+          <div className="relative flex h-[var(--header-height)] items-center justify-between px-[var(--page-x)]">
             <Link
               href="/"
               onClick={(event) => {
@@ -107,12 +107,12 @@ export function MobileMenu({ open, onClose, onNavigate }: MobileMenuProps) {
               className="flex items-center gap-3"
               aria-label={`${site.name} — home`}
             >
-              <LogoMark className="size-9 text-white" />
+              <LogoMark className="size-7 text-bone" />
               <span className="flex flex-col leading-none">
-                <span className="font-display text-[0.95rem] font-medium uppercase tracking-[0.2em] text-white">
+                <span className="font-display text-[0.82rem] font-medium uppercase tracking-[0.3em] text-bone">
                   Sankalp
                 </span>
-                <span className="mt-1 text-[0.5rem] font-semibold uppercase tracking-[0.32em] text-fog">
+                <span className="mt-1.5 text-[0.44rem] font-medium uppercase tracking-[0.34em] text-bone/60">
                   Global Technologies
                 </span>
               </span>
@@ -122,17 +122,17 @@ export function MobileMenu({ open, onClose, onNavigate }: MobileMenuProps) {
               type="button"
               onClick={onClose}
               aria-label="Close menu"
-              className="flex size-11 items-center justify-center rounded-full border border-white/15 text-white/75 transition-colors hover:border-lime/60 hover:text-lime"
+              className="flex size-10 items-center justify-center border border-bone/20 text-bone/75 transition-colors hover:border-bone/50 hover:text-bone"
             >
               <X className="size-4" aria-hidden="true" />
             </button>
           </div>
 
-          <div className="relative flex h-[calc(100%_-_76px)] flex-col justify-between gap-8 overflow-y-auto pb-8 pt-4">
+          <div className="relative flex h-[calc(100%_-_var(--header-height))] flex-col justify-between gap-8 overflow-y-auto pb-8 pt-4">
             <nav aria-label="Mobile" className="shell">
               <motion.ul variants={list} initial="hidden" animate="visible" exit="exit">
                 {navItems.map((navItem) => (
-                  <li key={navItem.href} className="overflow-hidden border-b border-white/8">
+                  <li key={navItem.href} className="overflow-hidden border-b border-bone/8">
                     <motion.div variants={item}>
                       <Link
                         href={navItem.href}
@@ -145,10 +145,10 @@ export function MobileMenu({ open, onClose, onNavigate }: MobileMenuProps) {
                         }}
                         className="group flex items-baseline justify-between gap-4 py-4"
                       >
-                        <span className="font-display text-[clamp(2rem,9vw,3.2rem)] font-medium uppercase leading-[0.95] tracking-[-0.04em] text-white transition-colors group-hover:text-lime">
+                        <span className="font-display text-[clamp(2rem,9vw,3.2rem)] font-normal uppercase leading-[0.95] tracking-[-0.045em] text-bone">
                           {navItem.label}
                         </span>
-                        <span className="eyebrow text-ash transition-colors group-hover:text-lime">
+                        <span className="text-[0.6rem] font-medium uppercase tracking-[0.2em] text-ash transition-colors group-hover:text-bone">
                           {String(navItems.indexOf(navItem) + 1).padStart(2, "0")}
                         </span>
                       </Link>
@@ -167,8 +167,8 @@ export function MobileMenu({ open, onClose, onNavigate }: MobileMenuProps) {
               <div className="hairline" />
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div className="flex flex-col gap-1">
-                  <span className="eyebrow text-lime">{site.tagline}</span>
-                  <a href={`mailto:${site.email}`} className="link-line text-sm text-white/80">
+                  <span className="meta text-bone/70">{site.tagline}</span>
+                  <a href={`mailto:${site.email}`} className="link-line text-sm text-bone/80">
                     {site.email}
                   </a>
                 </div>
@@ -178,13 +178,13 @@ export function MobileMenu({ open, onClose, onNavigate }: MobileMenuProps) {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Instagram ${site.instagramHandle}`}
-                    className="flex size-10 items-center justify-center rounded-full border border-white/15 text-white/80 transition-colors hover:border-lime/60 hover:text-lime"
+                    className="flex size-10 items-center justify-center rounded-full border border-bone/15 text-bone/60 transition-colors hover:border-bone/40 hover:text-bone"
                   >
                     <InstagramIcon className="size-4" />
                   </a>
-                  <div className="flex items-center gap-2 text-white/60">
+                  <div className="flex items-center gap-2 text-bone/60">
                     <LogoMark className="size-8" />
-                    <ArrowUpRight className="size-3.5 text-lime" />
+                    <ArrowUpRight className="size-3.5 text-bone/50" />
                   </div>
                 </div>
               </div>

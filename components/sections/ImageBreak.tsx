@@ -9,19 +9,19 @@ import { ParallaxImage } from "@/components/ui/ParallaxImage";
 export function ImageBreak() {
   return (
     <section aria-labelledby="standard-heading" className="relative isolate">
-      <div className="relative h-[64vh] min-h-[26rem] w-full overflow-hidden border-y border-white/8">
+      <div className="relative h-[66vh] min-h-[26rem] w-full overflow-hidden border-y border-bone/10">
         <ParallaxImage
-          src="/images/texture-flow.jpg"
-          alt="Liquid chrome ribbons lit with electric lime light against a black void"
+          src="/images/detail-silk.jpg"
+          alt="Sheer champagne silk caught in still air, lit from behind against a warm dark background"
           className="absolute inset-0 size-full"
-          imageClassName="opacity-90"
+          imageClassName="opacity-95"
           sizes="100vw"
           quality={86}
           strength={5}
         />
 
         <div
-          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink via-ink/70 to-ink/25"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink via-ink/60 to-ink/10"
           aria-hidden="true"
         />
         <div
@@ -36,10 +36,10 @@ export function ImageBreak() {
         <div className="shell relative flex h-full flex-col justify-between py-10 md:py-14">
           <div className="flex items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <span className="h-px w-8 bg-lime" aria-hidden="true" />
-              <p className="eyebrow text-[0.6rem] text-lime">Our standard</p>
+              <span className="h-px w-8 bg-bone/50" aria-hidden="true" />
+              <p className="meta text-bone/75">Our standard</p>
             </div>
-            <p className="hidden text-[0.55rem] font-semibold uppercase tracking-[0.22em] text-white/60 sm:block">
+            <p className="meta hidden text-bone/60 sm:block">
               Built with intent, not by accident
             </p>
           </div>
@@ -49,11 +49,11 @@ export function ImageBreak() {
               as="h2"
               id="standard-heading"
               text={"DESIGN THAT EARNS TRUST.\nENGINEERING THAT EARNS *TIME*."}
-              className="max-w-3xl font-display text-[clamp(1.8rem,3.6vw,3.1rem)] font-medium uppercase leading-[0.98] tracking-[-0.04em] text-white"
+              className="max-w-3xl font-display text-[clamp(1.8rem,3.6vw,3.1rem)] font-medium uppercase leading-[0.98] tracking-[-0.04em] text-bone"
               stagger={0.045}
             />
 
-            <LineReveal className="max-w-xs text-[0.82rem] leading-relaxed text-white/70 lg:pb-2 lg:text-right">
+            <LineReveal className="max-w-xs text-[0.82rem] leading-relaxed text-bone/70 lg:pb-2 lg:text-right">
               Every engagement is led by the people doing the work — no handoffs, no diluted
               vision.
             </LineReveal>

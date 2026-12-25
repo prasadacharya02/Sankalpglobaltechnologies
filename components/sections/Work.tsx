@@ -8,20 +8,20 @@ import { ArrowUpRight } from "lucide-react";
 
 export function Work() {
   return (
-    <section id="work" className="relative overflow-hidden py-24 md:py-32 lg:py-40">
+    <section id="work" className="relative overflow-hidden border-t border-bone/10 py-20 md:py-28 lg:py-36">
       <div
-        className="pointer-events-none absolute right-[-10%] top-1/4 size-[34rem] rounded-full bg-mint/[0.045] blur-[150px]"
+        className="pointer-events-none absolute right-[-10%] top-1/4 size-[34rem] rounded-full bg-lime/[0.05] blur-[150px]"
         aria-hidden="true"
       />
 
       <div className="shell relative">
         <div className="grid items-end gap-10 lg:grid-cols-12">
           <div className="lg:col-span-8">
-            <p className="eyebrow text-lime">04 — Selected Work</p>
+            <p className="meta text-bone/80">04 — Selected Work</p>
             <RevealText
               as="h2"
               text={"WORK THAT\nEARNS ~ATTENTION~."}
-              className="display-lg mt-4 uppercase text-white"
+              className="display-lg mt-5 uppercase text-bone"
               stagger={0.06}
             />
           </div>
@@ -40,7 +40,7 @@ export function Work() {
               </Magnetic>
               <Link
                 href="/#contact"
-                className="group inline-flex items-center gap-2 text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-white/70 transition-colors hover:text-lime"
+                className="group inline-flex items-center gap-2 text-[0.6rem] font-medium uppercase tracking-[0.2em] text-bone/70 transition-colors hover:text-bone"
               >
                 Start yours
                 <ArrowUpRight className="size-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

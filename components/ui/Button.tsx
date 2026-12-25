@@ -34,15 +34,15 @@ export type ButtonProps = ButtonAsLink | ButtonAsButton;
 
 const variants: Record<ButtonVariant, string> = {
   primary:
-    "bg-lime text-ink hover:bg-lime-soft shadow-[0_0_0_0_rgba(201,255,61,0)] hover:shadow-[0_10px_40px_-12px_rgba(201,255,61,0.55)]",
+    "bg-bone text-ink hover:bg-lime-soft shadow-[0_10px_40px_-24px_rgba(244,239,230,0.6)]",
   secondary:
-    "border border-white/18 text-white bg-white/[0.02] hover:border-lime/60 hover:text-lime hover:bg-lime/[0.06]",
-  ghost: "text-white/80 hover:text-lime",
+    "border border-bone/25 text-bone bg-transparent hover:border-bone hover:bg-bone hover:text-ink",
+  ghost: "text-bone/75 hover:text-bone px-0",
 };
 
 const sizes: Record<ButtonSize, string> = {
-  md: "text-[0.8rem] tracking-[0.02em] px-5 py-3 gap-2.5",
-  lg: "text-[0.9rem] tracking-[0.01em] px-7 py-4 gap-3",
+  md: "text-[0.62rem] font-medium tracking-[0.17em] px-4.5 py-3 gap-2.5",
+  lg: "text-[0.68rem] font-medium tracking-[0.15em] px-6 py-3.5 gap-3",
 };
 
 const iconMap = {
@@ -63,7 +63,7 @@ export function Button(props: ButtonProps) {
 
   const Icon = icon === "none" ? null : (iconMap[icon as keyof typeof iconMap] ?? ArrowUpRight);
   const classes = cn(
-    "group/btn relative inline-flex items-center justify-center rounded-full font-semibold uppercase transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] disabled:cursor-not-allowed disabled:opacity-60",
+    "group/btn relative inline-flex items-center justify-center rounded-full font-medium uppercase transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] disabled:cursor-not-allowed disabled:opacity-60",
     variants[variant],
     sizes[size],
     className,

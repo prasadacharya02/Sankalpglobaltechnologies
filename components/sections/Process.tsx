@@ -63,20 +63,20 @@ export function Process() {
   return (
     <section
       id="process"
-      className="relative overflow-hidden border-t border-white/8 bg-obsidian py-24 md:py-32 lg:py-40"
+      className="relative overflow-hidden border-t border-bone/10 bg-obsidian py-20 md:py-28 lg:py-36"
     >
       <div
-        className="pointer-events-none absolute left-1/2 top-0 h-[40rem] w-px -translate-x-1/2 bg-gradient-to-b from-lime/25 to-transparent"
+        className="pointer-events-none absolute left-1/2 top-0 h-[40rem] w-px -translate-x-1/2 bg-gradient-to-b from-bone/20 to-transparent"
         aria-hidden="true"
       />
       <div className="shell relative">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <p className="eyebrow text-lime">05 — Process</p>
+            <p className="meta text-bone/80">05 — Process</p>
             <RevealText
               as="h2"
               text={"FROM FIRST CALL\nTO *LAUNCH*."}
-              className="display-lg mt-4 uppercase text-white"
+              className="display-lg mt-5 uppercase text-bone"
               stagger={0.06}
             />
           </div>
@@ -88,17 +88,17 @@ export function Process() {
             </LineReveal>
             <div className="mt-6 flex flex-wrap gap-8">
               <div>
-                <p className="font-display text-2xl text-white">06</p>
+                <p className="font-display text-2xl font-normal tabular-nums text-bone">06</p>
                 <p className="mt-1 text-[0.58rem] uppercase tracking-[0.18em] text-ash">Phases</p>
               </div>
               <div>
-                <p className="font-display text-2xl text-white">06–10</p>
+                <p className="font-display text-2xl text-bone">06–10</p>
                 <p className="mt-1 text-[0.58rem] uppercase tracking-[0.18em] text-ash">
                   Typical weeks
                 </p>
               </div>
               <div>
-                <p className="font-display text-2xl text-white">Weekly</p>
+                <p className="font-display text-2xl text-bone">Weekly</p>
                 <p className="mt-1 text-[0.58rem] uppercase tracking-[0.18em] text-ash">
                   Progress demos
                 </p>
@@ -110,12 +110,12 @@ export function Process() {
         <div ref={wrapperRef} className="relative mt-16 md:mt-24">
           {/* Rail */}
           <div
-            className="absolute bottom-0 left-[7px] top-2 w-px bg-white/10 lg:left-[41.666%]"
+            className="absolute bottom-0 left-[7px] top-2 w-px bg-bone/10 lg:left-[41.666%]"
             aria-hidden="true"
           >
             <div
               ref={lineRef}
-              className="h-full w-px origin-top scale-y-0 bg-gradient-to-b from-lime via-lime to-mint"
+              className="h-full w-px origin-top scale-y-0 bg-gradient-to-b from-bone/40 via-bone/70 to-lime"
             />
           </div>
 
@@ -124,24 +124,24 @@ export function Process() {
               <li
                 key={step.id}
                 data-step
-                className="group relative grid gap-6 py-10 pl-10 transition-colors duration-500 lg:grid-cols-12 lg:gap-12 lg:py-14 lg:pl-0 [&.is-active_.rail-dot]:border-lime [&.is-active_.rail-dot]:bg-lime [&.is-active_.step-index]:text-lime [&.is-active_.step-title]:text-white [&.is-active_.step-title]:translate-x-1 [&.is-active_.step-body]:opacity-100"
+                className="group relative grid gap-6 py-10 pl-10 transition-colors duration-500 lg:grid-cols-12 lg:gap-12 lg:py-14 lg:pl-0 [&.is-active_.rail-dot]:border-lime [&.is-active_.rail-dot]:bg-lime [&.is-active_.step-index]:text-lime [&.is-active_.step-title]:text-bone [&.is-active_.step-title]:translate-x-1 [&.is-active_.step-body]:opacity-100"
               >
                 {/* Dot on the rail */}
                 <span
-                  className="rail-dot absolute left-[7px] top-[3.1rem] size-[15px] -translate-x-1/2 rounded-full border border-white/30 bg-obsidian transition-all duration-500 lg:left-[41.666%] lg:top-[4.4rem]"
+                  className="rail-dot absolute left-[7px] top-[3.1rem] size-[15px] -translate-x-1/2 rounded-full border border-bone/30 bg-obsidian transition-all duration-500 lg:left-[41.666%] lg:top-[4.4rem]"
                   aria-hidden="true"
                 />
 
                 <div className="lg:col-span-5">
                   <div className="flex items-baseline gap-4">
-                    <span className="step-index font-display text-xs tabular-nums tracking-[0.2em] text-white/55 transition-colors duration-500">
+                    <span className="step-index font-display text-xs tabular-nums tracking-[0.2em] text-bone/55 transition-colors duration-500">
                       {step.index}
                     </span>
-                    <span className="text-[0.58rem] font-semibold uppercase tracking-[0.18em] text-ash">
+                    <span className="text-[0.58rem] font-medium uppercase tracking-[0.2em] text-ash">
                       {step.timing}
                     </span>
                   </div>
-                  <h3 className="step-title mt-3 font-display text-[1.9rem] uppercase leading-none tracking-tight text-white/70 transition-all duration-500 md:text-[2.4rem]">
+                  <h3 className="step-title mt-3 font-display text-[1.8rem] font-normal uppercase leading-none tracking-[-0.03em] text-bone/60 transition-all duration-500 md:text-[2.3rem]">
                     {step.title}
                   </h3>
                 </div>
@@ -154,7 +154,7 @@ export function Process() {
                     {step.deliverables.map((deliverable) => (
                       <li
                         key={deliverable}
-                        className="border border-white/10 bg-white/[0.02] px-2.5 py-1.5 text-[0.58rem] font-semibold uppercase tracking-[0.14em] text-white/55"
+                        className="border border-bone/10 bg-bone/[0.02] px-2.5 py-1.5 text-[0.55rem] font-medium uppercase tracking-[0.16em] text-bone/55"
                       >
                         {deliverable}
                       </li>

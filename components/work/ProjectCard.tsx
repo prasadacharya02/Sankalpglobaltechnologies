@@ -33,7 +33,7 @@ export function ProjectCard({ project, featured = false, index = 0, className }:
       >
         <div
           className={cn(
-            "relative overflow-hidden rounded-[1.25rem] border border-white/10 bg-charcoal",
+            "relative overflow-hidden rounded-[3px] border border-bone/10 bg-charcoal",
             featured ? "aspect-[16/10] md:aspect-[16/8]" : "aspect-[16/11]",
           )}
         >
@@ -53,16 +53,16 @@ export function ProjectCard({ project, featured = false, index = 0, className }:
 
           {/* Top meta */}
           <div className="absolute inset-x-0 top-0 flex items-start justify-between gap-3 p-4 md:p-5">
-            <span className="glass rounded-full px-3 py-1.5 text-[0.58rem] font-semibold uppercase tracking-[0.18em] text-white/80">
+            <span className="bg-ink/45 px-2.5 py-1.5 text-[0.55rem] font-medium uppercase tracking-[0.2em] text-bone/80 backdrop-blur-sm">
               {project.category}
             </span>
             <div className="flex items-center gap-2">
               {project.isConcept ? (
-                <span className="rounded-full border border-lime/30 px-3 py-1.5 text-[0.55rem] font-semibold uppercase tracking-[0.16em] text-lime">
+                <span className="border border-lime/35 px-2.5 py-1.5 text-[0.55rem] font-medium uppercase tracking-[0.18em] text-lime">
                   Concept
                 </span>
               ) : null}
-              <span className="rounded-full bg-ink/60 px-3 py-1.5 text-[0.58rem] font-semibold uppercase tracking-[0.16em] text-white/65 backdrop-blur-sm">
+              <span className="bg-ink/45 px-2.5 py-1.5 text-[0.55rem] font-medium uppercase tracking-[0.18em] text-bone/60 backdrop-blur-sm">
                 {project.year}
               </span>
             </div>
@@ -70,10 +70,10 @@ export function ProjectCard({ project, featured = false, index = 0, className }:
 
           {/* Hover CTA */}
           <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-4 md:p-6">
-            <span className="max-w-[70%] text-[0.62rem] font-semibold uppercase leading-relaxed tracking-[0.2em] text-white/65">
+            <span className="max-w-[70%] text-[0.58rem] font-medium uppercase leading-relaxed tracking-[0.2em] text-bone/70">
               {project.subtitle}
             </span>
-            <span className="flex size-11 shrink-0 items-center justify-center rounded-full border border-white/25 bg-ink/40 text-white backdrop-blur-md transition-all duration-500 group-hover:border-lime group-hover:bg-lime group-hover:text-ink">
+            <span className="flex size-11 shrink-0 items-center justify-center rounded-full border border-bone/25 bg-ink/40 text-bone backdrop-blur-md transition-all duration-500 group-hover:border-lime group-hover:bg-lime group-hover:text-ink">
               <ArrowUpRight className="size-4 transition-transform duration-500 group-hover:rotate-45" aria-hidden="true" />
             </span>
           </div>
@@ -82,19 +82,19 @@ export function ProjectCard({ project, featured = false, index = 0, className }:
         <div className="mt-5 flex flex-col gap-3">
           <div className="flex items-start justify-between gap-4">
             <div>
-              <p className="eyebrow text-[0.55rem] text-ash">
+              <p className="text-[0.55rem] font-medium uppercase tracking-[0.2em] text-ash">
                 {project.client} — {project.year}
               </p>
               <h3
                 className={cn(
-                  "mt-2 font-display uppercase leading-[0.95] tracking-tight text-white transition-colors duration-500 group-hover:text-lime",
-                  featured ? "text-3xl md:text-4xl" : "text-2xl md:text-[1.75rem]",
+                  "mt-2 font-display font-normal uppercase leading-[0.92] tracking-[-0.035em] text-bone transition-colors duration-500 group-hover:text-lime",
+                  featured ? "text-[2.4rem] md:text-[3.6rem]" : "text-[1.75rem] md:text-[2.1rem]",
                 )}
               >
                 {project.title}
               </h3>
             </div>
-            <span className="mt-1 hidden shrink-0 text-[0.6rem] font-semibold uppercase tracking-[0.18em] text-lime opacity-0 transition-opacity duration-500 group-hover:opacity-100 sm:block">
+            <span className="mt-1 hidden shrink-0 text-[0.58rem] font-medium uppercase tracking-[0.2em] text-bone/70 opacity-0 transition-opacity duration-500 group-hover:opacity-100 sm:block">
               View project
             </span>
           </div>
@@ -105,7 +105,7 @@ export function ProjectCard({ project, featured = false, index = 0, className }:
             {project.tags.map((tag) => (
               <span
                 key={tag}
-                className="border border-white/10 px-2 py-1 text-[0.56rem] font-semibold uppercase tracking-[0.14em] text-white/60 transition-colors duration-500 group-hover:border-white/20 group-hover:text-white/65"
+                className="border border-bone/12 px-2 py-1 text-[0.55rem] font-medium uppercase tracking-[0.16em] text-bone/60 transition-colors duration-500 group-hover:border-bone/25 group-hover:text-bone/70"
               >
                 {tag}
               </span>

@@ -50,7 +50,8 @@ app/
 
 components/
   hero/                   Cinematic hero + canvas particle field
-  sections/               About, Services, WhyUs, Work, Process, Contact, CtaBand
+  sections/               About, Services, ImageBreak, WhyUs, AccentRibbon, Work,
+                          Process, Contact, CtaBand
   work/                   Portfolio grid + project card
   contact/                Accessible form + field primitives
   layout/                 Navbar, mobile menu, footer, cursor, scroll progress

@@ -128,7 +128,7 @@ export function MobileMenu({ open, onClose, onNavigate }: MobileMenuProps) {
             </button>
           </div>
 
-          <div className="relative flex h-[calc(100%_-_76px)] flex-col justify-between pb-8 pt-4">
+          <div className="relative flex h-[calc(100%_-_76px)] flex-col justify-between gap-8 overflow-y-auto pb-8 pt-4">
             <nav aria-label="Mobile" className="shell">
               <motion.ul variants={list} initial="hidden" animate="visible" exit="exit">
                 {navItems.map((navItem) => (

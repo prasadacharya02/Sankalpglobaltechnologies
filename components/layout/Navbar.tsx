@@ -39,10 +39,7 @@ export function Navbar() {
 
   // Track which home section is currently in view.
   useEffect(() => {
-    if (pathname !== "/") {
-      setActiveSection("work");
-      return;
-    }
+    if (pathname !== "/") return;
 
     const sections = ["about", "services", "why-us", "work", "process", "contact"]
       .map((id) => document.getElementById(id))
@@ -72,6 +69,7 @@ export function Navbar() {
   const isActive = useCallback(
     (sectionId?: string) => {
       if (!sectionId) return false;
+      if (pathname.startsWith("/work")) return sectionId === "work";
       if (pathname !== "/") return false;
       if (sectionId === "top") return activeSection === "top";
       return activeSection === sectionId;

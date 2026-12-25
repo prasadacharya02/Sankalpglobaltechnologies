@@ -20,10 +20,17 @@ export function ProjectCard({ project, featured = false, index = 0, className }:
 
   return (
     <motion.article
-      initial={reducedMotion ? false : { opacity: 0, y: 28 }}
-      whileInView={reducedMotion ? undefined : { opacity: 1, y: 0 }}
+      /* Constant props: the hidden state must be identical on the server and the
+         client, or reduced-motion users get a style mismatch on hydration. Only
+         the duration changes, and that never reaches the DOM. */
+      initial={{ opacity: 0, y: 28 }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-10%" }}
-      transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: Math.min(index * 0.06, 0.24) }}
+      transition={{
+        duration: reducedMotion ? 0 : 0.7,
+        ease: [0.16, 1, 0.3, 1],
+        delay: reducedMotion ? 0 : Math.min(index * 0.06, 0.24),
+      }}
       className={cn("group relative", className)}
     >
       <Link
